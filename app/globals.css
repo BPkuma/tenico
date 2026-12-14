@@ -228,7 +228,6 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .shot .t2 small{font-size:11px;font-weight:500;color:var(--mute)}
 /* C：コート（背景は仮。上がネット、下が後方。サービスラインは2段目、ベースラインは3段目の真ん中） */
 #phase.rally.courtui .court{flex:1;min-height:0;position:relative;display:grid;grid-template-rows:repeat(4,1fr);background:var(--court,#3f6f9e);border-radius:6px;margin:6px 0 8px;overflow:hidden}
-body[data-skin=dark]{--court:#1d3a55}
 .cbg{position:absolute;inset:0;pointer-events:none}
 .cbg i{position:absolute;background:rgba(255,255,255,.9)}
 .cbg .ds{top:0;height:62.5%;width:3px}.cbg .ds.l{left:6%}.cbg .ds.r{right:6%}
@@ -236,7 +235,6 @@ body[data-skin=dark]{--court:#1d3a55}
 .cbg .sl{top:37.5%;left:17%;right:17%;height:2px}
 .cbg .cl{top:0;height:37.5%;left:50%;width:2px;transform:translateX(-50%)}
 .cbg .bl{top:62.5%;left:6%;right:6%;height:3px}
-.cbg .out{top:calc(62.5% + 3px);left:0;right:0;bottom:0;background:rgba(0,0,0,.18)}
 .cnet{position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 6px,rgba(255,255,255,.3) 6px 10px);z-index:1}
 .cz{position:relative;display:flex;align-items:center;justify-content:center;border-top:1px dashed rgba(255,255,255,.35);padding:4px}
 .cnet+.cz{border-top:0}
@@ -248,7 +246,7 @@ body[data-skin=dark]{--court:#1d3a55}
 .cb.bh{background:var(--bh)}
 .cb:disabled,.clu .cs:disabled{opacity:.5}
 .cz.act .cb{outline:3px solid var(--acc)}
-.cpop{position:absolute;inset:0;background:rgba(10,20,30,.45);display:flex;align-items:center;justify-content:center;z-index:2;padding:10px}
+.cpop{position:absolute;inset:0;background:transparent;display:flex;align-items:center;justify-content:center;z-index:2;padding:10px}
 .cpin{width:100%;background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .cpt{margin:0;font-size:13px;color:var(--mute)}
 #phase.rally .cpin .shot{min-height:58px;font-size:16px}
