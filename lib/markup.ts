@@ -1,0 +1,120 @@
+/* 画面の骨組み（中身は lib/core.js が描画する） */
+const svg = (d: string) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+
+export const APP_MARKUP = `
+<header id="sb"><div class="wrap">
+  <div class="top"><span id="sbMeta">試合形式</span><span id="sbStat">第1セット</span></div>
+  <table><tbody id="sbBody"></tbody></table>
+</div></header>
+<main><div class="wrap" id="phase"></div></main>
+<footer id="bar"><div class="wrap">
+  <button id="undo" type="button">${svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>')}1つ戻る</button>
+  <button id="openData" type="button" hidden>データ</button>
+  <button id="openSet" type="button" hidden>試合設定</button>
+  <button id="openInfo" type="button">${svg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>')}試合情報</button>
+  <button id="goHome" type="button">${svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>')}ホーム</button>
+</div></footer>
+`;
+
+export const SHEETS_MARKUP = `
+<div class="sheet" id="dataSheet"><div>
+  <header><h2>入力データ</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <div class="stats" id="stats"></div>
+  <div class="lbl" id="shotLbl">ショット（種類別の本数）</div>
+  <div class="bars" id="bars"></div>
+  <div class="lbl">ポイント（新しい順）</div>
+  <div class="scroll"><table class="pts" id="ptTable"></table></div>
+  <div class="lbl">データ（JSON）</div>
+  <button class="b" type="button" id="copy" style="width:100%;margin-bottom:8px">JSON をコピー</button>
+  <pre id="json"></pre>
+</div></div>
+
+<div class="sheet" id="helpSheet"><div class="help">
+  <header><h2>使い方</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <p>シングルスの試合を、ポイントごとに記録するアプリです。記録はすべて<b>記録する選手</b>の目線で、画面ではその選手の名前で表示されます。入力するのは、その選手のショットだけです。親が兄弟の試合を記録するときなど、1つのアカウントに複数の選手を登録できます。</p>
+
+  <h3>試合を始める</h3>
+  <p>ホームの<span class="k">新しい試合を始める</span>で試合設定を開き、記録する選手と相手、大会か練習試合か、会場・サーフェス・天気、試合形式、最初にサーブする人を決めて始めます。試合形式は、よく使われる形式から選ぶだけでまとめて入ります。試合の途中では設定を変えられません。スコアとサーバーは自動で計算されます。</p>
+
+  <h3>1ポイントの流れ</h3>
+  <ol>
+    <li><b>サーブ</b>：入ったらコース（ワイド／ボディ／センター）を、フォルトなら外れ方を押します。2本続けてフォルトすると、自動でダブルフォルトになります。</li>
+    <li><b>ラリー</b>：選手が打つたびに、打った位置（ゾーン）→ ショットの順に押します。</li>
+    <li><b>結果</b>：<span class="k">ポイントを取った</span>か<span class="k">ポイントを取られた</span>を押し、終わり方を選ぶと確定します。</li>
+  </ol>
+
+  <h3>ショットの入力</h3>
+  <ul>
+    <li>ゾーンを選ぶまで、ショットは押せません。同じポイントの中では、前に選んだゾーンが残ります。</li>
+    <li>左の列がバック、右の列がフォアです。</li>
+    <li>コースはボタンの押し方で決まります。<b>タップ</b>＝センター、<b>上にスワイプ</b>＝ストレート、<b>横にスワイプ</b>＝クロス。指を置くと、離したときに記録される方向が光ります。</li>
+    <li>リターンは最初から「ベースライン」が選ばれています。リターンではボレー、スマッシュ、ネットは選べません。</li>
+    <li>ブロックリターンは、打った球に合わせて「ストローク」か「スライス」で記録します。</li>
+    <li>サーブに少しでも触れたら、それはリターンのショットです。先にショットを入力してから、「（選手名）のリターンミス」を選びます。</li>
+  </ul>
+
+  <h3>終わり方の選び方</h3>
+  <ul>
+    <li><b>エース</b>：入ったサーブに、レシーバーが触れられなかった</li>
+    <li><b>ウィナー</b>：ラリー中のショットに、相手がラケットで触れられなかった</li>
+    <li><b>フォーストエラー</b>：良いショットに追い込まれて返せなかったミス</li>
+    <li><b>アンフォーストエラー</b>：体勢が整っていて、返せたはずのミス。迷ったら「打つ前に足が止まっていたか」で判断します</li>
+    <li><b>リターンミス</b>：サーブに触れたが、返せなかった</li>
+  </ul>
+  <p>選手のミスは、外れ方（ネット／奥にアウト／横にアウト）まで記録します。その場にない終わり方は、ボタンが出ません。</p>
+
+  <h3>間違えたとき</h3>
+  <p><span class="k">1つ戻る</span>で1操作ずつ取り消せます。回数の上限はなく、試合の最初まで戻れます。アプリを開き直したあとでも戻れます。</p>
+
+  <h3>保存について</h3>
+  <p>記録はログインしているアカウントに保存され、ほかの端末からも見られます。電波が弱い場所でも入力を続けられ、電波が戻ると自動で送信されます。未送信のデータがあるときは、ホーム画面の下に表示されます。</p>
+
+  <h3>そのほか</h3>
+  <ul>
+    <li><span class="k">試合を振り返る</span>：終わった試合の一覧と、試合ごとのサマリーを見られます。</li>
+    <li><b>選手ごとの統計</b>：選手一覧で選手を開き、<span class="k">この選手の統計を見る</span>を押すと、通算成績を期間を絞って見られます。</li>
+    <li><span class="k">選手一覧</span>：選手の追加と、名前・性別・所属・利き腕の編集、削除ができます。削除しても、これまでの試合の記録は残ります。</li>
+    <li><b>表示</b>：ホーム画面の一番下で、明るい表示と暗い表示を切り替えられます。</li>
+    <li>試合の設定は、試合を始めたあとは変更できません。</li>
+  </ul>
+</div></div>
+
+<div class="sheet" id="setSheet"><div>
+  <header><h2>試合設定</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <p class="sub" id="setNote"></p>
+  <div class="f"><label for="fPlayer">記録する選手</label><select id="fPlayer"></select></div>
+  <div class="f"><label for="fNewP">選手を追加</label><div class="addp"><input id="fNewP" type="text" placeholder="名前" maxlength="20"><button class="b" type="button" id="addP">追加</button></div></div>
+  <div class="f"><label for="fOpp">相手</label><select id="fOpp"></select></div>
+  <div class="f"><label for="fNewO">相手を追加</label><div class="addp"><input id="fNewO" type="text" placeholder="名前" maxlength="20"><button class="b" type="button" id="addO">追加</button></div></div>
+  <button class="lnk2" type="button" id="openRoster">選手一覧で名前の変更・削除をする</button>
+  <div class="f"><label for="fKind">試合の種類</label><select id="fKind"><option value="official">大会</option><option value="practice">練習試合</option></select></div>
+  <div id="tourBox">
+    <div class="f"><label for="fTour">大会名</label><input id="fTour" type="text" maxlength="40" list="dlTour" placeholder="例：○○市民テニス大会"><p class="rerr" id="tourErr"></p></div>
+    <div class="f"><label for="fStage">ラウンド</label><div class="addp2"><select id="fStage" aria-label="予選か本戦か"><option value="main_draw">本戦</option><option value="qualifying">予選</option></select><select id="fRound" aria-label="何回戦か"><option value="r1">1回戦</option><option value="r2">2回戦</option><option value="r3">3回戦</option><option value="r4">4回戦</option><option value="qf">準々決勝</option><option value="sf">準決勝</option><option value="f">決勝</option></select></div></div>
+  </div>
+  <div class="f"><label for="fVenue">会場</label><input id="fVenue" type="text" maxlength="40" list="dlVenue" placeholder="例：○○総合運動公園"></div>
+  <div class="f"><label for="fSurf">サーフェス</label><select id="fSurf"><option value="">未設定</option><option value="hard">ハード</option><option value="omni">砂入り人工芝（オムニ）</option><option value="clay">クレー</option><option value="carpet">カーペット</option><option value="grass">天然芝</option></select></div>
+  <div class="f"><label for="fWeather">天気</label><select id="fWeather"><option value="">未設定</option><option value="sunny">晴れ</option><option value="cloudy">曇り</option><option value="rainy">雨・小雨</option><option value="indoor">屋内</option></select></div>
+  <div class="f"><label for="fWind">風</label><select id="fWind"><option value="">未設定</option><option value="none">ほぼなし</option><option value="light">弱い</option><option value="strong">強い</option></select></div>
+  <datalist id="dlTour"></datalist><datalist id="dlVenue"></datalist>
+  <div class="f"><label for="fPreset">試合形式</label><select id="fPreset"></select></div>
+  <div class="f"><label for="fBest">セット数</label><select id="fBest"><option value="1">1セットマッチ</option><option value="3">3セットマッチ</option><option value="5">5セットマッチ</option></select></div>
+  <div class="f"><label for="fGames">1セットのゲーム数</label><select id="fGames"><option value="4">4ゲーム</option><option value="6">6ゲーム</option><option value="8">8ゲーム</option></select></div>
+  <div class="f"><label for="fTB">タイブレーク</label><select id="fTB"><option value="n">6-6でタイブレーク</option><option value="n1">5-5でタイブレーク</option><option value="none">なし（2ゲーム差がつくまで）</option></select></div>
+  <div class="f"><label for="fNoAd">デュース</label><select id="fNoAd"><option value="ad">あり（アドバンテージ）</option><option value="semi">セミアド（2回目のデュースで決着）</option><option value="noad">ノーアド（デュースの次の1ポイントで決着）</option></select></div>
+  <div class="f"><label for="fFinal">ファイナルセット</label><select id="fFinal"><option value="normal">通常のセット</option><option value="mtb10">10ポイントのマッチタイブレーク</option><option value="mtb7">7ポイントのマッチタイブレーク</option></select></div>
+  <div class="f"><label for="fServe">最初のサーブ</label><select id="fServe"><option value="1">記録する選手</option><option value="0">相手</option></select></div>
+  <button class="b pri" type="button" id="saveSet" style="width:100%">この設定で新しい試合を始める</button>
+</div></div>
+
+<div class="sheet" id="infoSheet"><div>
+  <header><h2>試合情報</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <p class="sub">試合の設定は、試合を始めたあとは変更できません。</p>
+  <dl class="info" id="info"></dl>
+</div></div>
+
+<div class="sheet" id="rosterSheet"><div>
+  <header><h2>選手一覧</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <div id="roster"></div>
+</div></div>
+`;
