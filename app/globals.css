@@ -238,8 +238,9 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cnet{position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 6px,rgba(255,255,255,.3) 6px 10px);z-index:1}
 .cz{position:relative;display:flex;align-items:center;justify-content:center;border-top:3px dashed var(--acc);padding:4px}
 .cnet+.cz{border-top:0}
+.cnet+.cz .czl{top:14px}
 .cz.off{opacity:.45}
-.czl{position:absolute;left:6px;top:5px;font-size:11px;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:4px;color:#fff;font-weight:700;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.czl{position:absolute;left:6px;top:5px;font-size:11px;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:4px;color:var(--acc);font-weight:700;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .clu{position:relative;z-index:1;width:min(170px,46%);height:min(100%,96px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
 .clu .cs{grid-column:1/-1;min-height:0;font-size:13px;background:var(--k6)}
 .cb{min-height:0;border-radius:var(--r);background:var(--card);font-weight:700;font-size:14px;border:var(--bw) solid var(--line)}
