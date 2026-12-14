@@ -199,3 +199,10 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:12px;background:#fff;color:#1f1f1f;border:1px solid #c6c6c6;font-weight:700;font-size:16px}
 .gbtn svg{width:20px;height:20px}
 .lerr{color:var(--bad)!important}
+
+/* ホーム画面に追加したアプリ（iPhone）：時計・電池の表示の下のぼかしに文字がかからないよう、上を広めに空ける */
+@media (display-mode:standalone){
+  #sb{padding-top:calc(env(safe-area-inset-top) + 26px)}
+  body.home .ttl{padding-top:calc(env(safe-area-inset-top) + 30px)}
+  body.home:not(.homev) main{padding-top:calc(env(safe-area-inset-top) + 26px)}
+}
