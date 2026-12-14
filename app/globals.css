@@ -206,3 +206,15 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
   body.home .ttl{padding-top:calc(env(safe-area-inset-top) + 30px)}
   body.home:not(.homev) main{padding-top:calc(env(safe-area-inset-top) + 26px)}
 }
+
+/* 入力UIの切り替え（試合情報の一番上） */
+.uisw{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.uisw .lbl{margin-top:0}
+.uisw .b{min-height:48px;font-size:15px}
+/* B：2タップ */
+.shot.tap{touch-action:manipulation}
+.shot.tap:active:not(:disabled){filter:brightness(.92)}
+.pendl{margin:14px 0 10px;font-size:16px}
+.crs{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+#phase.rally.pend .crs{flex:1;min-height:0;grid-template-rows:repeat(3,1fr)}
+#phase.rally.pend .crs .b{min-height:0;font-size:20px}

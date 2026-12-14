@@ -109,6 +109,7 @@ export const SHEETS_MARKUP = `
 
 <div class="sheet" id="infoSheet"><div>
   <header><h2>試合情報</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <div class="uisw" id="uiSwitch"></div>
   <p class="sub">試合の設定は、試合を始めたあとは変更できません。</p>
   <dl class="info" id="info"></dl>
 </div></div>
