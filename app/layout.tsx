@@ -5,12 +5,15 @@ import "@fontsource/m-plus-rounded-1c/700.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./globals.css";
+import RegisterSW from "@/components/RegisterSW";
 
 export const metadata: Metadata = {
   title: "テニコ",
   description: "テニスの試合を、ポイントごと・ショットごとに記録して振り返るアプリ",
   icons: { icon: "/img/icon-64.png", apple: "/img/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "テニコ", statusBarStyle: "default" },
+  applicationName: "テニコ",
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -25,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ja">
       <body data-skin="light" suppressHydrationWarning>
         {children}
+        <RegisterSW />
       </body>
     </html>
   );

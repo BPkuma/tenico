@@ -48,6 +48,12 @@ export default function TenicoApp({ userId, email, userName }: Props) {
       userName,
       onLogout: async () => {
         await supabase.auth.signOut();
+        // 端末に保存したログイン後の画面を消す
+        try {
+          navigator.serviceWorker?.controller?.postMessage("clear");
+          const keys = await caches.keys();
+          await Promise.all(keys.filter((k) => k.endsWith("-pages")).map((k) => caches.delete(k)));
+        } catch {}
         window.location.href = "/login";
       },
     });
