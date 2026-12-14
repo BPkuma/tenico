@@ -1,7 +1,7 @@
 /* テニコ Service Worker
    - アプリの画面と部品を端末に保存し、電波がなくても開けるようにする
    - 試合データの送受信（Supabase）とログイン処理には一切手を出さない */
-const VER = "tenico-v1";
+const VER = "tenico-v2";
 const PAGES = VER + "-pages";
 const ASSETS = VER + "-assets";
 
