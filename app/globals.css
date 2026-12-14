@@ -4,6 +4,8 @@ body[data-skin=dark]{color-scheme:dark;--bg:#0e1218;--ink:#eaeef3;--card:#19202a
 *{box-sizing:border-box;min-width:0}
 html{height:100%;overflow:hidden}
 body{position:fixed;inset:0;height:auto;margin:0;overscroll-behavior:none;background:var(--outer);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+/* ホーム画面に追加したアプリ（iPhone）：画面の高さが時計の分だけ短く計算されるので、画面全体の高さを使う */
+@media (display-mode:standalone){html,body{height:100vh}body{bottom:auto}}
 #app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 @media (min-width:460px){#app{box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(0,0,0,.25)}}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
@@ -121,6 +123,10 @@ body.home #sb,body.home #bar{display:none}
 body.homev main{display:flex;flex-direction:column}
 body.homev #phase{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-block:8px 12px}
 body.homev .home{flex:none}
+/* ホーム：時計・電池の表示とホームバーに重ならないように */
+body.home .ttl{padding-top:calc(12px + env(safe-area-inset-top))}
+body.homev #phase{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body.home:not(.homev) main{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 /* ロゴの帯：画面の端から端まで白。明るい表示でも暗い表示でも同じ見た目にする */
 .ttl{flex:1 1 0;min-height:104px;max-height:360px;display:flex;align-items:center;justify-content:center;margin:-8px calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 14px calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding:12px 0;background:#fff;line-height:0}
 .ttl img{height:100%;width:auto;max-width:90%;object-fit:contain}
