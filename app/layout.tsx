@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "テニコ",
   description: "テニスの試合を、ポイントごと・ショットごとに記録して振り返るアプリ",
   icons: { icon: "/img/icon-64.png", apple: "/img/apple-touch-icon.png" },
-  appleWebApp: { capable: true, title: "テニコ", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "テニコ", statusBarStyle: "black-translucent" },
   applicationName: "テニコ",
   formatDetection: { telephone: false },
 };

@@ -60,6 +60,19 @@ export default function TenicoApp({ userId, email, userName }: Props) {
     app.setSync(lastStatus || store.status());
   }
 
+  // iPhone：文字入力でキーボードが出ると画面全体がずれたまま戻らないことがあるので、元の位置に戻す
+  useEffect(() => {
+    const reset = () => setTimeout(() => window.scrollTo(0, 0), 60);
+    document.addEventListener("focusout", reset);
+    window.visualViewport?.addEventListener("resize", reset);
+    window.addEventListener("orientationchange", reset);
+    return () => {
+      document.removeEventListener("focusout", reset);
+      window.visualViewport?.removeEventListener("resize", reset);
+      window.removeEventListener("orientationchange", reset);
+    };
+  }, []);
+
   useEffect(() => {
     if (started.current) return;
     started.current = true;
