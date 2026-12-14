@@ -250,3 +250,16 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cpin{width:100%;background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .cpt{margin:0;font-size:13px;color:var(--mute)}
 #phase.rally .cpin .shot{min-height:58px;font-size:16px}
+
+/* C：ゾーンに指を置いてスワイプ */
+.czp{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.czg{position:relative;z-index:1;display:flex;gap:14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.4);pointer-events:none}
+.cz.hold{background:rgba(255,255,255,.22)}
+.cz.hold .czg{visibility:hidden}
+.cgd{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
+.cgd i{position:absolute;font-style:normal;font-size:14px;font-weight:700;padding:8px 12px;border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
+.cgd .u{left:0;top:-58px;transform:translateX(-50%);background:var(--k6)}
+.cgd .l{right:26px;top:0;transform:translateY(-50%);background:var(--bh)}
+.cgd .r{left:26px;top:0;transform:translateY(-50%)}
+.cgd.go-u .u,.cgd.go-l .l,.cgd.go-r .r{background:var(--sel);color:var(--selInk);transform-origin:center}
+.cgd.nosm .u{display:none}
