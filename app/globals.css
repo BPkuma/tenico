@@ -307,3 +307,22 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 /* 方向を決めている間はパネルを薄くして、コートと矢印を見せる */
 .court.coord.aiming .cpin{opacity:.12}
 .court.coord.aiming #cfield{opacity:1}
+/* D・E：着弾 */
+.lmsg{margin:4px 0 0;font-size:13px;color:var(--mute);min-height:1.4em}
+.lmsg b{color:var(--ink)}
+.court.coord .netl{stroke:#fff;stroke-width:.18}
+.court.coord .opp{fill:rgba(255,255,255,.6);font-size:.8px;text-anchor:middle}
+.court.coord .lx circle{fill:var(--acc);stroke:#000;stroke-width:.06}
+.court.coord .lx text{font-size:.45px;font-weight:700;fill:#000;text-anchor:middle;dominant-baseline:central}
+.court.coord .lline{stroke:var(--acc);stroke-width:.14;stroke-dasharray:.4 .25}
+.court.coord .pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{r:.85}}
+.cgd.k5 .sg{fill:var(--card)}
+.cgd.k5 .sg.on{fill:var(--sel)}
+.cgd.k5 .sg.off{fill:#999;opacity:.35}
+.cgd.k5 .lb text{font-size:13px}
+.cgd.k5 .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
+.cgd.k5.go-c .ctr{fill:var(--sel)}
+.cgd.k5 .lb text.on{fill:var(--selInk)}
+.cgd.k5 .lb text.off{opacity:.35}
+.cgd.k5.go-c .lb .ct{fill:var(--selInk)}
