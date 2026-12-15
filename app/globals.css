@@ -393,3 +393,12 @@ main:has(#phase.courtui){overflow:hidden}
 .hint2{display:block;font-size:11px;color:var(--mute);margin-top:4px}
 .court.coord .svm.flt{opacity:.55}
 .court.coord .svm.flt circle{stroke-dasharray:.15 .1}
+/* 下のボタン：反転ボタンがあるときは「試合情報」と「ホーム」の間に小さく（「1つ戻る」の幅は変えない） */
+#bar.flipon .wrap{grid-template-columns:calc((100% - 16px) / 3) minmax(0,1fr) 46px minmax(0,1fr)}
+#bar #flipView{padding:0}
+#bar #flipView .ic{width:22px;height:22px}
+/* B の反転中は、案内文を上の帯に */
+.court.land.dbleed.flip .lmsg{bottom:auto;top:22px}
+#bar.flipon button{font-size:14px;gap:4px;white-space:nowrap}
+#bar.flipon button .ic{width:18px;height:18px}
+#bar.flipon #flipView .ic{width:22px;height:22px}

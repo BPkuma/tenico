@@ -11,6 +11,7 @@ export const APP_MARKUP = `
   <button id="openData" type="button" hidden>データ</button>
   <button id="openSet" type="button" hidden>試合設定</button>
   <button id="openInfo" type="button">${svg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>')}試合情報</button>
+  <button id="flipView" type="button" hidden aria-label="コートの向きを反転">${svg('<path d="M7 4v16"/><path d="m3 8 4-4 4 4"/><path d="M17 20V4"/><path d="m13 16 4 4 4-4"/>')}</button>
   <button id="goHome" type="button">${svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>')}ホーム</button>
 </div></footer>
 `;
