@@ -390,3 +390,4 @@ main:has(#phase.courtui){overflow:hidden}
 .court.coord .svm circle{fill:#fff;stroke:var(--bad);stroke-width:.1}
 .court.coord .svm text{font-size:.45px;font-weight:700;fill:var(--bad);text-anchor:middle;dominant-baseline:central}
 .court.serving .lmsg{top:auto;bottom:8px}
+.hint2{display:block;font-size:11px;color:var(--mute);margin-top:4px}
