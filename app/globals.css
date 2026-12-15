@@ -329,13 +329,15 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.k5.go-c .lb .ct{fill:var(--selInk)}
 /* ポイントが入ったときのスコアの強調とお知らせ */
 #sb{position:relative}
-#sbBody tr.bump td.pt{animation:ptBump .6s ease-out}
-#sbBody tr.bump td.n{animation:nmFlash .9s ease-out}
-@keyframes ptBump{0%{transform:scale(1)}30%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(210,227,90,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(210,227,90,0)}}
-@keyframes nmFlash{0%{background:rgba(210,227,90,.0)}25%{background:rgba(210,227,90,.45)}100%{background:rgba(210,227,90,0)}}
-.sbtoast{position:absolute;left:50%;bottom:-34px;transform:translate(-50%,8px);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
-.sbtoast.ok{border:2px solid var(--good)}.sbtoast.ng{border:2px solid var(--bad)}
-.sbtoast.show{opacity:1;transform:translate(-50%,0)}
+#sbBody tr.bump td.pt{animation:ptBump 1.6s ease-out;position:relative;z-index:1}
+#sbBody tr.bump td.n{animation:nmFlash 1.8s ease-out}
+#sbBody tr.bump td:not(.n):not(.m):not(.pt){animation:numFlash 1.8s ease-out}
+@keyframes ptBump{0%{transform:scale(1)}12%{transform:scale(1.6);box-shadow:0 0 0 10px rgba(210,227,90,.7),0 0 24px 6px rgba(210,227,90,.8)}28%{transform:scale(1.15)}42%{transform:scale(1.45);box-shadow:0 0 0 8px rgba(210,227,90,.55),0 0 20px 4px rgba(210,227,90,.6)}62%{transform:scale(1.1)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(210,227,90,0)}}
+@keyframes nmFlash{0%{background:rgba(210,227,90,0)}10%{background:rgba(210,227,90,.75);color:#1c2a3a}45%{background:rgba(210,227,90,.6);color:#1c2a3a}100%{background:rgba(210,227,90,0)}}
+@keyframes numFlash{0%,100%{color:inherit}10%,45%{color:var(--acc)}}
+.sbtoast{position:absolute;left:50%;bottom:-40px;transform:translate(-50%,8px) scale(.9);background:var(--card);color:var(--ink);font-size:15px;font-weight:700;padding:7px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.sbtoast.ok{border:3px solid var(--good)}.sbtoast.ng{border:3px solid var(--bad)}
+.sbtoast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 @media (prefers-reduced-motion:reduce){#sbBody tr.bump td{animation:none}}
 /* D・E：ネットの真横の丸ボタン */
 .pbtn{position:absolute;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;line-height:1;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
