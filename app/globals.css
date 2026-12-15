@@ -363,4 +363,6 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 #sb td.m{text-align:left;font-family:"M PLUS Rounded 1c",sans-serif;font-size:11px;font-weight:500;opacity:.8;white-space:nowrap;padding-right:8px;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
 /* D：コートの下の帯 */
 .court.coord .strip{fill:var(--bg)}
-.court.coord .stripl{stroke:rgba(255,255,255,.9);stroke-width:.06}
+.court.coord .stripl{stroke:rgba(255,255,255,.25);stroke-width:.05}
+/* D：青い背景を画面の左右いっぱいに（下の帯も青） */
+#phase.rally.courtui .court.dbleed{margin-left:calc(-1*max(16px,env(safe-area-inset-left)));margin-right:calc(-1*max(16px,env(safe-area-inset-right)));border-radius:0}
