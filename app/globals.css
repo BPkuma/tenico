@@ -227,7 +227,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .shot .t2{display:flex;flex-direction:column;align-items:center;line-height:1.25}
 .shot .t2 small{font-size:11px;font-weight:500;color:var(--mute)}
 /* C：コート（背景は仮。上がネット、下が後方。サービスラインは2段目、ベースラインは3段目の真ん中） */
-#phase.rally.courtui .court{flex:1;min-height:0;position:relative;display:grid;grid-template-rows:repeat(4,1fr);background:var(--court,#3f6f9e);border-radius:6px;margin:6px 0 8px;overflow:hidden}
+#phase.rally.courtui .court{flex:1;min-height:0;position:relative;display:grid;grid-template-rows:repeat(4,1fr);background:var(--court,#3f6f9e);border-radius:6px;margin:6px 0 8px;overflow:visible}
 .cbg{position:absolute;inset:0;pointer-events:none}
 .cbg i{position:absolute;background:rgba(255,255,255,.9)}
 .cbg .ds{top:0;height:62.5%;width:3px}.cbg .ds.l{left:6%}.cbg .ds.r{right:6%}
@@ -258,9 +258,13 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cz.hold{background:rgba(255,255,255,.22)}
 .cz.hold .czg{visibility:hidden}
 .cgd{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
-.cgd i{position:absolute;font-style:normal;font-size:14px;font-weight:700;padding:8px 12px;border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
-.cgd .u{left:0;top:-58px;transform:translateX(-50%);background:var(--k6)}
-.cgd .l{right:26px;top:0;transform:translateY(-50%);background:var(--bh)}
-.cgd .r{left:26px;top:0;transform:translateY(-50%)}
-.cgd.go-u .u,.cgd.go-l .l,.cgd.go-r .r{background:var(--sel);color:var(--selInk);transform-origin:center}
-.cgd.nosm .u{display:none}
+.cgd svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.cgd .sg{stroke:rgba(0,0,0,.25);stroke-width:1.5;fill:var(--card)}
+.cgd .sg.u{fill:var(--k6)}
+.cgd .sg.bh{fill:var(--bh)}
+.cgd .ctr{fill:rgba(255,255,255,.35);stroke:rgba(255,255,255,.8);stroke-width:2}
+.cgd .lb text{font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.cgd.go-u .sg.u,.cgd.go-l .sg.l,.cgd.go-r .sg.r{fill:var(--sel)}
+.cgd.go-u .lb text:nth-child(1),.cgd.go-r .lb text:nth-child(2),.cgd.go-l .lb text:nth-child(3){fill:var(--selInk)}
+.cgd.nosm .sg.u{fill:#999;opacity:.35}
+.cgd.nosm .lb text:nth-child(1){opacity:.35}
