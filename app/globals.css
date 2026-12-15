@@ -391,3 +391,5 @@ main:has(#phase.courtui){overflow:hidden}
 .court.coord .svm text{font-size:.45px;font-weight:700;fill:var(--bad);text-anchor:middle;dominant-baseline:central}
 .court.serving .lmsg{top:auto;bottom:8px}
 .hint2{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.court.coord .svm.flt{opacity:.55}
+.court.coord .svm.flt circle{stroke-dasharray:.15 .1}
