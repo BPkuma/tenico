@@ -365,4 +365,18 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .strip{fill:var(--bg)}
 .court.coord .stripl{stroke:rgba(255,255,255,.25);stroke-width:.05}
 /* D：青い背景を画面の左右いっぱいに（下の帯も青） */
-#phase.rally.courtui .court.dbleed{margin-left:calc(-1*max(16px,env(safe-area-inset-left)));margin-right:calc(-1*max(16px,env(safe-area-inset-right)));border-radius:0}
+/* D・E：コートを最大に（余白を詰め、案内文はコートの上に重ねる） */
+#phase.rally.landui{padding-block:4px 0}
+#phase.rally.courtui .court.land{margin:0 0 4px}
+.court.land .lmsg{position:absolute;top:6px;left:8px;right:8px;margin:0;min-height:0;z-index:4;pointer-events:none;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.court.land .lmsg b{color:#fff}
+/* 入力中は、リングや扇がはみ出しても画面がスクロール・拡大縮小しないように */
+main{overflow-x:hidden}
+main:has(#phase.courtui){overflow:hidden}
+.pbtn{width:52px;height:52px;margin-top:-26px;border-width:2px}
+.pbtn b{font-size:22px}
+.pbtn small{font-size:10px}
+.cgd.ke svg{transform:none}
+#phase.rally.courtui .court.land.dbleed{margin-left:calc(-1*max(16px,env(safe-area-inset-left)));margin-right:calc(-1*max(16px,env(safe-area-inset-right)));border-radius:0}
+/* D：案内文は上（ネット付近）ではなく、下の帯のボタンの間に */
+.court.land.dbleed .lmsg{top:auto;bottom:22px;left:72px;right:72px}
