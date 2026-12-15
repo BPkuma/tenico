@@ -383,3 +383,10 @@ main:has(#phase.courtui){overflow:hidden}
 #phase.rally.courtui .court.land.dbleed{margin-left:calc(-1*max(16px,env(safe-area-inset-left)));margin-right:calc(-1*max(16px,env(safe-area-inset-right)));border-radius:0}
 /* D：案内文は上（ネット付近）ではなく、下の帯のボタンの間に */
 .court.land.dbleed .lmsg{top:auto;bottom:22px;left:72px;right:72px}
+/* E：サーブの着弾点 */
+.court.coord .sdim{fill:rgba(0,0,0,.28)}
+.court.coord .sbox{fill:rgba(210,227,90,.28);stroke:var(--acc);stroke-width:.12;animation:sbox 1.2s ease-in-out infinite}
+@keyframes sbox{50%{fill:rgba(210,227,90,.12)}}
+.court.coord .svm circle{fill:#fff;stroke:var(--bad);stroke-width:.1}
+.court.coord .svm text{font-size:.45px;font-weight:700;fill:var(--bad);text-anchor:middle;dominant-baseline:central}
+.court.serving .lmsg{top:auto;bottom:8px}
