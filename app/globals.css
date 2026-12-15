@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #sb td{padding:2px 4px;font-size:22px;font-weight:700;text-align:center;line-height:1.2}
 #sb td.n{text-align:left;font-family:"M PLUS Rounded 1c",sans-serif;font-size:16px;font-weight:500;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sb td.done{opacity:.6;font-size:18px}
+#sb td.g{padding-right:16px}
 #sb td.pt{background:var(--acc);color:var(--accInk);border-radius:6px;min-width:52px}
 #sb sup{font-size:11px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px;visibility:hidden}
