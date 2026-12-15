@@ -283,3 +283,6 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd .sg.d{fill:#e9dcd6}
 .cgd.go-d .sg.d{fill:var(--ng,#a85c44)}
 .cgd.go-d .lb .dt{fill:#fff}
+/* ゾーンの略字（A・B のゾーンボタンの右上） */
+[data-act=zone]{position:relative}
+.zab{position:absolute;top:3px;right:6px;font-style:normal;font-size:10px;font-weight:700;opacity:.6}
