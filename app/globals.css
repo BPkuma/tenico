@@ -347,7 +347,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.ke .sg{fill:var(--card)}
 .cgd.ke .ok .sg.on{fill:var(--good)}
 .cgd.ke .ng .sg.on{fill:var(--bad)}
-.cgd.ke .lb text{font-size:11px}
+.cgd.ke .lb text{font-size:11px;font-weight:700}
 .cgd.ke .lb text.on{fill:#fff}
 .cgd.ke .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
 .cgd.ke.go-c .ctr{fill:var(--sel)}.cgd.ke.go-c .lb .ct{fill:var(--selInk)}
@@ -368,7 +368,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 /* D：青い背景を画面の左右いっぱいに（下の帯も青） */
 /* D・E：コートを最大に（余白を詰め、案内文はコートの上に重ねる） */
 #phase.rally.landui{padding-block:4px 0}
-#phase.rally.courtui .court.land{margin:0 0 4px}
+#phase.rally.courtui .court.land{margin:8px 0 10px}
 .court.land .lmsg{position:absolute;top:6px;left:8px;right:8px;margin:0;min-height:0;z-index:4;pointer-events:none;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .court.land .lmsg b{color:#fff}
 /* 入力中は、リングや扇がはみ出しても画面がスクロール・拡大縮小しないように */
