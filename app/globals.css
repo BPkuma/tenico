@@ -264,7 +264,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
 .cgd svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
 .cgd .sg{stroke:rgba(0,0,0,.25);stroke-width:1.5;fill:var(--card)}
-.cgd .sg.u{fill:var(--k6)}
+.cgd .sg.sm{fill:var(--k6)}
 .cgd .sg.bh{fill:var(--bh)}
 .cgd .ctr{fill:rgba(255,255,255,.35);stroke:rgba(255,255,255,.8);stroke-width:2}
 .cgd .lb text{font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
@@ -272,3 +272,11 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.go-u .lb text:nth-child(1),.cgd.go-r .lb text:nth-child(2),.cgd.go-l .lb text:nth-child(3){fill:var(--selInk)}
 .cgd.nosm .sg.u{fill:#999;opacity:.35}
 .cgd.nosm .lb text:nth-child(1){opacity:.35}
+
+/* C：コースのリング（上＝ストレート、左右＝クロス、中心＝センター） */
+.cgd.crs2{z-index:4}
+.cgd.crs2 .sg{fill:var(--card)}
+.cgd.crs2 .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
+.cgd .lb .ct{font-size:11px}
+.cgd.go-c .ctr{fill:var(--sel)}
+.cgd.go-c .lb .ct{fill:var(--selInk)}
