@@ -281,7 +281,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.go-c .ctr{fill:var(--sel)}
 .cgd.go-c .lb .ct{fill:var(--selInk)}
 .cgd .sg.d{fill:#e9dcd6}
-.cgd.go-d .sg.d{fill:var(--ng,#a85c44)}
+.cgd.go-d .sg.d{fill:var(--bad)}
 .cgd.go-d .lb .dt{fill:#fff}
 /* ゾーンの略字（A・B のゾーンボタンの右上） */
 [data-act=zone]{position:relative}
@@ -326,3 +326,32 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.k5 .lb text.on{fill:var(--selInk)}
 .cgd.k5 .lb text.off{opacity:.35}
 .cgd.k5.go-c .lb .ct{fill:var(--selInk)}
+/* ポイントが入ったときのスコアの強調とお知らせ */
+#sb{position:relative}
+#sbBody tr.bump td.pt{animation:ptBump .6s ease-out}
+#sbBody tr.bump td.n{animation:nmFlash .9s ease-out}
+@keyframes ptBump{0%{transform:scale(1)}30%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(210,227,90,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(210,227,90,0)}}
+@keyframes nmFlash{0%{background:rgba(210,227,90,.0)}25%{background:rgba(210,227,90,.45)}100%{background:rgba(210,227,90,0)}}
+.sbtoast{position:absolute;left:50%;bottom:-14px;transform:translate(-50%,8px);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.sbtoast.ok{border:2px solid var(--good)}.sbtoast.ng{border:2px solid var(--bad)}
+.sbtoast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#sbBody tr.bump td{animation:none}}
+/* D・E：ネットの真横の丸ボタン */
+.pbtn{position:absolute;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;line-height:1.1;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.pbtn.ok{left:6px;background:var(--good)}
+.pbtn.ng{right:6px;background:var(--bad)}
+.pbtn:disabled{opacity:.35}
+.pbtn.hold{transform:scale(.92)}
+.cgd.ke{z-index:5}
+.cgd.ke .sg{fill:var(--card)}
+.cgd.ke .ok .sg.on{fill:var(--good)}
+.cgd.ke .ng .sg.on{fill:var(--bad)}
+.cgd.ke .lb text{font-size:11px}
+.cgd.ke .lb text.on{fill:#fff}
+.cgd.ke .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
+.cgd.ke.go-c .ctr{fill:var(--sel)}.cgd.ke.go-c .lb .ct{fill:var(--selInk)}
+/* D・E：アウトで失点したときの小さなパネル */
+.epop{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(320px,92%);background:var(--bg);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3}
+.epop p{margin:0 0 8px;font-size:13px;text-align:center}
+.epop .note{margin:6px 0 0;font-size:11px;color:var(--mute)}
+.epop .b{min-height:52px}
