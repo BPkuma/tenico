@@ -3,7 +3,6 @@ const svg = (d: string) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="tru
 
 export const APP_MARKUP = `
 <header id="sb"><div class="wrap">
-  <div class="top"><span id="sbMeta">試合形式</span><span id="sbStat">第1セット</span></div>
   <table><tbody id="sbBody"></tbody></table>
 </div></header>
 <main><div class="wrap" id="phase"></div></main>

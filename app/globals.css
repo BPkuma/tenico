@@ -14,10 +14,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* スコアボード */
-#sb{background:var(--sb);color:var(--sbInk);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;border-bottom:4px solid var(--acc)}
+#sb{background:var(--sb);color:var(--sbInk);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;border-bottom:4px solid var(--acc)}
 #sb .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;opacity:.85;white-space:nowrap}
 #sb .top span:first-child{overflow:hidden;text-overflow:ellipsis}
-#sb table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-block:-2px;font-family:var(--num),"M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
+#sb table{width:100%;border-collapse:separate;border-spacing:0 4px;margin-block:-4px;font-family:var(--num),"M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
 #sb td{padding:2px 4px;font-size:22px;font-weight:700;text-align:center;line-height:1.2}
 #sb td.n{text-align:left;font-family:"M PLUS Rounded 1c",sans-serif;font-size:16px;font-weight:500;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sb td.done{opacity:.6;font-size:18px}
@@ -332,7 +332,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 #sbBody tr.bump td.n{animation:nmFlash .9s ease-out}
 @keyframes ptBump{0%{transform:scale(1)}30%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(210,227,90,.55)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(210,227,90,0)}}
 @keyframes nmFlash{0%{background:rgba(210,227,90,.0)}25%{background:rgba(210,227,90,.45)}100%{background:rgba(210,227,90,0)}}
-.sbtoast{position:absolute;left:50%;bottom:-14px;transform:translate(-50%,8px);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.sbtoast{position:absolute;left:50%;bottom:-34px;transform:translate(-50%,8px);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 .sbtoast.ok{border:2px solid var(--good)}.sbtoast.ng{border:2px solid var(--bad)}
 .sbtoast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#sbBody tr.bump td{animation:none}}
@@ -359,3 +359,8 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .pbtn small{font-size:11px}
 .cgd.ke svg{filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
 .cgd.ke .ctr{fill:transparent;stroke:none}
+/* ヘッダー左：試合形式・今の状況（2行） */
+#sb td.m{text-align:left;font-family:"M PLUS Rounded 1c",sans-serif;font-size:11px;font-weight:500;opacity:.8;white-space:nowrap;padding-right:8px;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+/* D：コートの下の帯 */
+.court.coord .strip{fill:var(--bg)}
+.court.coord .stripl{stroke:rgba(255,255,255,.9);stroke-width:.06}
