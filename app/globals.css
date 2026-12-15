@@ -402,3 +402,24 @@ main:has(#phase.courtui){overflow:hidden}
 #bar.flipon button{font-size:14px;gap:4px;white-space:nowrap}
 #bar.flipon button .ic{width:18px;height:18px}
 #bar.flipon #flipView .ic{width:22px;height:22px}
+
+/* ---------- 広い横長の画面（iPad 横向き・PC）：左にコート、右にスコアとボタン ---------- */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  #app{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr) auto;
+    background:linear-gradient(90deg,var(--bg) calc(100% - 380px),var(--card) 0)}
+  #sb{grid-column:2;grid-row:1;border-bottom:4px solid var(--acc)}
+  main{grid-column:1;grid-row:1/span 3;border-right:1px solid var(--line)}
+  #bar{grid-column:2;grid-row:3;border-top:1px solid var(--line)}
+  /* ホーム・統計・振り返りなど（スコアと下のボタンがない画面）は全幅を使い、中身は読みやすい幅で中央に */
+  body.home main{grid-column:1/-1;border-right:0}
+  body.home #app{background:var(--bg)}
+  body.home #phase{max-width:720px}
+  /* コート以外の入力画面（サーブのボタン・C〜E）は中央に寄せる */
+  #phase:not(.courtui){max-width:640px}
+  #phase.rally.courtui{max-width:none}
+  /* シートは中央に浮かべる */
+  .sheet{align-items:center}
+  .sheet>div{max-width:560px;border-radius:16px;max-height:90%}
+  /* スコアの下のお知らせは右の列の中に */
+  .sbtoast{bottom:-42px}
+}
