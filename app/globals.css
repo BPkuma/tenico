@@ -337,7 +337,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .sbtoast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#sbBody tr.bump td{animation:none}}
 /* D・E：ネットの真横の丸ボタン */
-.pbtn{position:absolute;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;line-height:1.1;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.pbtn{position:absolute;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;line-height:1;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
 .pbtn.ok{left:6px;background:var(--good)}
 .pbtn.ng{right:6px;background:var(--bad)}
 .pbtn:disabled{opacity:.35}
@@ -355,3 +355,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .epop p{margin:0 0 8px;font-size:13px;text-align:center}
 .epop .note{margin:6px 0 0;font-size:11px;color:var(--mute)}
 .epop .b{min-height:52px}
+.pbtn b{font-size:28px;line-height:1;font-family:var(--num),sans-serif}
+.pbtn small{font-size:11px}
+.cgd.ke svg{filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.cgd.ke .ctr{fill:transparent;stroke:none}
