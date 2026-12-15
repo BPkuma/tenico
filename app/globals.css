@@ -299,3 +299,11 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .hd text{font-size:.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .court.coord .cur,.court.coord .tmp{fill:var(--acc);stroke:#000;stroke-width:.08}
 .court.coord.picking #cfield{opacity:.75}
+/* D：方向の矢印 */
+.court.coord .aim line{stroke:var(--acc);stroke-width:.22;stroke-linecap:round}
+.court.coord .aim text{fill:#fff;font-size:.7px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.12}
+.court.coord .aim.cx text{fill:#ffb4a0}
+.court.coord .trail{stroke:rgba(255,255,255,.55);stroke-width:.08;stroke-dasharray:.25 .2}
+/* 方向を決めている間はパネルを薄くして、コートと矢印を見せる */
+.court.coord.aiming .cpin{opacity:.12}
+.court.coord.aiming #cfield{opacity:1}
