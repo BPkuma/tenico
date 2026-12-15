@@ -289,7 +289,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 
 /* D：座標（実寸のコート） */
 #phase.rally.courtui .court.coord{display:block;border-radius:6px}
-.court.coord svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.court.coord #cfield{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .court.coord .cin{fill:transparent}
 .court.coord .noz{fill:rgba(0,0,0,.35)}
 .court.coord .ln line{stroke:#fff}
@@ -298,4 +298,4 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .hd circle{fill:rgba(255,255,255,.85);stroke:var(--ink);stroke-width:.06}
 .court.coord .hd text{font-size:.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .court.coord .cur,.court.coord .tmp{fill:var(--acc);stroke:#000;stroke-width:.08}
-.court.coord.picking svg{opacity:.75}
+.court.coord.picking #cfield{opacity:.75}
