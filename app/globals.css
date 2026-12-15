@@ -246,10 +246,14 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cb{min-height:0;border-radius:var(--r);background:var(--card);font-weight:700;font-size:14px;border:var(--bw) solid var(--line)}
 .cb.bh{background:var(--bh)}
 .cb:disabled,.clu .cs:disabled{opacity:.5}
-.cz.act .cb{outline:3px solid var(--acc)}
+/* 種類を選んでいる間：選んだゾーンを黄緑で囲んで明るく、ほかのゾーンは暗く */
+.court.picking .cz{background:rgba(0,0,0,.38)}
+.court.picking .cz.act{background:rgba(210,227,90,.28);box-shadow:inset 0 0 0 3px var(--acc)}
 .cpop{position:absolute;inset:0;background:transparent;display:flex;align-items:center;justify-content:center;z-index:2;padding:10px}
-.cpin{width:100%;background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.cpt{margin:0;font-size:13px;color:var(--mute)}
+.cpin{width:50%;min-width:170px;background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cpt{margin:0;font-size:13px;color:var(--mute);text-align:center;line-height:1.4}
+.cpt b{display:block;color:var(--ink);font-size:14px}
+.cpt small{display:block;font-size:11px}
 #phase.rally .cpin .shot{min-height:58px;font-size:16px}
 
 /* C：ゾーンに指を置いてスワイプ */
