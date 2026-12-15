@@ -294,7 +294,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .noz{fill:rgba(0,0,0,.35)}
 .court.coord .ln line{stroke:#fff}
 .court.coord .zbd{stroke:var(--acc);stroke-width:.07;stroke-dasharray:.3 .25;opacity:.7}
-.court.coord .zt{fill:var(--acc);font-size:.6px;font-weight:700}
+.court.coord .zt{fill:var(--acc);font-size:.6px;font-weight:700;paint-order:stroke;stroke:var(--court,#3f6f9e);stroke-width:.32px;stroke-linejoin:round} /* 縁取りでコートの線を隠して読みやすく */
 .court.coord .hd circle{fill:rgba(255,255,255,.85);stroke:var(--ink);stroke-width:.06}
 .court.coord .hd text{font-size:.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .court.coord .cur,.court.coord .tmp{fill:var(--acc);stroke:#000;stroke-width:.08}
