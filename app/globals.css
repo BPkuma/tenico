@@ -280,3 +280,6 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd .lb .ct{font-size:11px}
 .cgd.go-c .ctr{fill:var(--sel)}
 .cgd.go-c .lb .ct{fill:var(--selInk)}
+.cgd .sg.d{fill:#e9dcd6}
+.cgd.go-d .sg.d{fill:var(--ng,#a85c44)}
+.cgd.go-d .lb .dt{fill:#fff}
