@@ -467,3 +467,11 @@ body:not(.home) #sb{cursor:pointer}
 .fxb{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .fxb .b{min-height:36px;font-size:13px;padding:0 12px}
 .fxw{font-size:13px;color:var(--bad);margin:0 0 8px}
+
+/* ルーペの外枠：イン＝緑、アウト＝赤。下に小さく判定の文字 */
+#loupe.lin{border-color:#22c55e;border-width:4px}
+#loupe.lout{border-color:#ff3b30;border-width:4px}
+.loupej{position:fixed;z-index:51;transform:translateX(-50%);margin:0;padding:2px 10px;border-radius:999px;font:700 13px "M PLUS Rounded 1c",sans-serif;color:#fff;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.loupej[hidden]{display:none}
+.loupej.lin{background:#16a34a}
+.loupej.lout{background:#e02d22}

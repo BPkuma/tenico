@@ -26,7 +26,7 @@ export const APP_MARKUP = `
   </div>
 </section>
 <main><div class="wrap" id="phase"></div></main>
-<div id="loupe" class="court coord loupe" hidden aria-hidden="true"><svg id="loupeSv" viewBox="0 0 1 1"><rect class="lbg" id="loupeBg" x="0" y="0" width="1" height="1"/><g id="loupeG"></g><g class="lcross"><line id="loupeH"/><line id="loupeV"/></g></svg></div>
+<div id="loupe" class="court coord loupe" hidden aria-hidden="true"><svg id="loupeSv" viewBox="0 0 1 1"><rect class="lbg" id="loupeBg" x="0" y="0" width="1" height="1"/><g id="loupeG"></g><g class="lcross"><line id="loupeH"/><line id="loupeV"/></g></svg></div><p id="loupeJ" class="loupej" hidden aria-hidden="true"></p>
 <footer id="bar"><div class="wrap">
   <button id="undo" type="button">${svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>')}1つ戻る</button>
   <button id="openData" type="button" hidden>データ</button>
@@ -114,7 +114,7 @@ export const SHEETS_MARKUP = `
     <li><b>リターンのとき</b>：相手のコートに指を置いても反応せず、ラインの外では「アウト」も出ません（相手のサーブのミスはサーブで入れるため）。サーブに触れられなかったときは、自分のコートに指を置いてリングの下の<span class="k">エース</span>を選びます。ネットの近くに打点は置けず、スマッシュも選べません。</li>
     <li><b>サーブに触れたとき</b>：少しでも触れたら、それはリターンのショットです。触れて返せなかったときは、打点と着弾点（ネットを越えていない所やラインの外）を入れると「リターンミス」になります。</li>
     <li><b>リングが出たとき</b>：動かさずに離せば、何も入力されません。</li>
-    <li><b>ライン際の着弾点</b>：サーブや着弾点を置くときは、指の上に指の下あたりを拡大した丸（ルーペ）が出ます。赤い十字が指の位置です。指を置いたままずらして、見たままの位置で離してください。</li>
+    <li><b>ライン際の着弾点</b>：サーブや着弾点を置くときは、指の上に指の下あたりを拡大した丸（ルーペ）が出ます。赤い十字が指の位置です。ルーペの外枠は、今の位置がインなら<b>緑</b>、アウト（サーブならフォルト）なら<b>赤</b>になり、下に「イン」「アウト」などと出ます。指を置いたままずらして、見たままの位置で離してください。</li>
     <li><b>屋外で見づらいとき</b>：ホームのロゴの右上にある<span class="k">設定</span>（歯車）で<span class="k">屋外</span>を選ぶと、日差しの下でも見やすい表示になります。</li>
     <li><b>ショットの種類</b>：テンポを優先して、試合中は入力しません。打点がネットから約3m以内ならボレー、それ以外はストローク（スマッシュはスマッシュ）として記録されます。必要なら、試合の振り返りの「ポイント」タブにある「ショットの種類を確認・修正する」で直せます。</li>
     <li><b>自動で決まるもの</b>：ゾーン（ネット／サービスライン／ベースライン／フルバック）、クロス／ストレート／センター、ミスの外れ方（ネット／奥にアウト／横にアウト）は、置いた位置から決まります。</li>
