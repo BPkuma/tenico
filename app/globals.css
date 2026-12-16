@@ -448,3 +448,10 @@ body[data-skin=outdoor] #sb{border-bottom-color:var(--acc)}
   .home2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
   .hrec{padding-top:4px}
 }
+
+/* ホームのロゴ：試合のカードと同じくらいの高さ。白い帯の右上に設定の歯車 */
+.ttl.hlogo{flex:none;position:relative;height:auto;min-height:0;max-height:none;padding-bottom:10px}
+.ttl.hlogo img{height:180px;width:auto}
+.ttl.hlogo .hgear{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));color:#5e6b77}
+@media (max-height:740px){.ttl.hlogo img{height:140px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.ttl.hlogo img{height:200px}.ttl.hlogo{box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}.ttl.hlogo .hgear{right:-40px}}
