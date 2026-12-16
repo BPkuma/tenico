@@ -423,3 +423,10 @@ main:has(#phase.courtui){overflow:hidden}
   /* スコアの下のお知らせは右の列の中に */
   .sbtoast{bottom:-42px}
 }
+/* 振り返り：ショットの種類を直す */
+.pedit summary{cursor:pointer;font-weight:700;padding:10px 0}
+.pe{border-top:1px solid var(--line);padding:8px 0}
+.peh{margin:0 0 6px;font-size:14px}
+.pes{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0 3px 12px;font-size:14px}
+.pes select{font:inherit;font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pek{font-size:14px;color:var(--mute);padding-right:8px}
