@@ -309,6 +309,14 @@ main:has(#phase.courtui){overflow:hidden}
   .sheet>div{max-width:560px;border-radius:16px;max-height:90%}
   /* 動画を見ながら入力：右の列の真ん中（試合の入力中だけ） */
   body:not(.home) #vid{display:flex;grid-column:2;grid-row:2;min-height:0;overflow-y:auto;flex-direction:column;padding:14px 14px 10px}
+  /* 動画があるときは入れ替え：動画を左の広いエリア、記録用のコートを右の列の真ん中に */
+  body.vidon:not(.home) main{grid-column:2;grid-row:2;border-right:0}
+  body.vidon:not(.home) #vid{grid-column:1;grid-row:1/span 3;border-right:1px solid var(--line);padding:16px 20px;background:var(--bg);overflow:hidden}
+  body.vidon:not(.home) #app{background:linear-gradient(90deg,var(--bg) calc(100% - 380px),var(--card) 0)}
+  body.vidon .vbox{flex:1;min-height:0}
+  body.vidon #vEl{flex:1;min-height:0;max-height:none;height:100%;object-fit:contain}
+  body.vidon .vbar,body.vidon .vctl,body.vidon .vrate,body.vidon .vfoot{width:100%;max-width:720px;margin:0 auto}
+  body.vidon .vctl button{min-height:50px}
   /* スコアの下のお知らせは右の列の中に */
   .sbtoast{bottom:-42px}
 }
