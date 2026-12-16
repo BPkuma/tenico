@@ -307,6 +307,8 @@ main:has(#phase.courtui){overflow:hidden}
   /* シートは中央に浮かべる */
   .sheet{align-items:center}
   .sheet>div{max-width:560px;border-radius:16px;max-height:90%}
+  /* 動画を見ながら入力：右の列の真ん中（試合の入力中だけ） */
+  body:not(.home) #vid{display:flex;grid-column:2;grid-row:2;min-height:0;overflow-y:auto;flex-direction:column;padding:14px 14px 10px}
   /* スコアの下のお知らせは右の列の中に */
   .sbtoast{bottom:-42px}
 }
@@ -358,3 +360,28 @@ ul.rpl2{list-style:none;margin:0;padding:0}
 .rpi .res{margin:0;min-width:0;padding:2px 0}
 .rps{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rpi.on .rps{color:inherit}
+
+/* ---------- 動画を見ながら入力（広い画面だけ） ---------- */
+#vid{display:none}
+.vempty{margin:auto 0;text-align:center;padding:10px 6px}
+.vempty .vt{font:700 16px "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}
+.vempty .note{margin:0 0 14px;line-height:1.6}
+.vpick{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;cursor:pointer}
+.vbox{display:flex;flex-direction:column;gap:8px}
+.vbox[hidden],.vempty[hidden]{display:none}
+#vEl{width:100%;max-height:42vh;background:#000;border-radius:10px;display:block;cursor:pointer}
+.vbar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font:600 13px var(--num),sans-serif;font-variant-numeric:tabular-nums;color:var(--mute)}
+.vbar input{width:100%;accent-color:var(--pri)}
+.vctl{display:grid;grid-template-columns:1fr 1.2fr 1.3fr 1.2fr 1fr;gap:6px}
+.vctl button,.vrate button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 14px "M PLUS Rounded 1c",sans-serif;display:flex;align-items:center;justify-content:center}
+.vctl .ic{width:20px;height:20px}
+.vctl .vplay{background:var(--pri);color:#fff;border-color:transparent}
+.vctl .vplay .ic{fill:currentColor;stroke:none}
+.vctl .vplay.on .ic{display:none}
+.vctl .vplay.on::before{content:"";width:14px;height:16px;border-left:5px solid #fff;border-right:5px solid #fff;box-sizing:border-box}
+.vrate{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.vrate button{min-height:38px;font:700 13px var(--num),sans-serif}
+.vrate button.sel{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.vfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vfoot .note{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vfoot .lnk2{flex:none}

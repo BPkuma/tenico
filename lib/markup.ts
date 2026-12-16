@@ -5,6 +5,26 @@ export const APP_MARKUP = `
 <header id="sb"><div class="wrap">
   <table><tbody id="sbBody"></tbody></table>
 </div></header>
+<section id="vid" aria-label="動画">
+  <div class="vempty" id="vEmpty">
+    <p class="vt">動画を見ながら入力</p>
+    <p class="note" id="vLast">撮影した試合の動画を選ぶと、ここで再生しながら入力できます。動画は端末の中に置いたままで、どこにも送りません。</p>
+    <label class="b pri vpick">${svg('<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>')}動画を選ぶ<input id="vFile" type="file" accept="video/*" hidden></label>
+  </div>
+  <div class="vbox" id="vBox" hidden>
+    <video id="vEl" playsinline preload="metadata"></video>
+    <div class="vbar"><span id="vTime">0:00 / 0:00</span><input id="vSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
+    <div class="vctl">
+      <button type="button" data-vc="prevf" aria-label="1コマ戻る" title="1コマ戻る（,）">${svg('<path d="M6 5v14"/><path d="m18 6-8 6 8 6z"/>')}</button>
+      <button type="button" data-vc="back5" title="5秒戻る（←）">−5秒</button>
+      <button type="button" class="vplay" data-vc="play" id="vPlay" aria-label="再生・一時停止" title="再生・一時停止（スペース）">${svg('<path d="m7 4 13 8-13 8z"/>')}</button>
+      <button type="button" data-vc="fwd5" title="5秒進む（→）">＋5秒</button>
+      <button type="button" data-vc="nextf" aria-label="1コマ進む" title="1コマ進む（.）">${svg('<path d="M18 5v14"/><path d="m6 6 8 6-8 6z"/>')}</button>
+    </div>
+    <div class="vrate" id="vRate">${[0.25,0.5,1,1.5,2].map(r=>`<button type="button" data-vr="${r}">${r}×</button>`).join('')}</div>
+    <div class="vfoot"><span class="note" id="vName"></span><button type="button" class="lnk2" data-vc="close">動画を閉じる</button></div>
+  </div>
+</section>
 <main><div class="wrap" id="phase"></div></main>
 <footer id="bar"><div class="wrap">
   <button id="undo" type="button">${svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>')}1つ戻る</button>
@@ -93,6 +113,15 @@ export const SHEETS_MARKUP = `
     <li><b>アンフォーストエラー</b>：体勢が整っていて、返せたはずのミス。迷ったら「打つ前に足が止まっていたか」で判断します</li>
   </ul>
   <p>そのほかの終わり方の意味：<b>エース</b>は入ったサーブにレシーバーが触れられなかったとき、<b>ウィナー</b>はラリー中のショットに相手がラケットで触れられなかったとき、<b>リターンミス</b>はサーブに触れたが返せなかったときです。</p>
+
+  <h3>動画を見ながら入力（iPad の横向き・PC）</h3>
+  <p>撮影した試合の動画を、右の列で再生しながら入力できます。画面が狭いスマホと、iPad の縦向きでは使えません。</p>
+  <ul>
+    <li><b>動画を選ぶ</b>：試合の入力画面の右の列にある<span class="k">動画を選ぶ</span>から、端末の写真やファイルの動画を選びます。動画は端末の中に置いたままで、どこにも送りません。</li>
+    <li><b>再生の操作</b>：再生・一時停止、5秒戻る／進む、1コマ戻る／進む、再生速度（0.25〜2倍）。動画をタップしても再生・一時停止できます。キーボードでは、スペース＝再生・一時停止、←→＝5秒、「,」「.」＝1コマ、「-」「+」＝速度です。</li>
+    <li><b>続きから</b>：試合ごとに動画の名前と再生位置を覚えています。後日、同じ動画を選び直すと続きから再生します。</li>
+    <li><b>動画の時刻も記録</b>：各ポイントの最初のサーブを入れた時点の再生位置も一緒に記録します。</li>
+  </ul>
 
   <h3>間違えたとき</h3>
   <p><span class="k">1つ戻る</span>で1操作ずつ取り消せます。スコアの下に出たお知らせで記録内容が違っていたら、すぐ戻して入力し直してください。回数の上限はなく、試合の最初まで戻れます。アプリを開き直したあとでも戻れます。</p>
