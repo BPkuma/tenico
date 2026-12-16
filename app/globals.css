@@ -290,34 +290,30 @@ main:has(#phase.courtui){overflow:hidden}
 #bar.flipon button .ic{width:18px;height:18px}
 #bar.flipon #flipView .ic{width:22px;height:22px}
 
-/* ---------- 広い横長の画面（iPad 横向き・PC）：試合中は左に動画、右の列にスコア・コート・ボタン ---------- */
+/* ---------- 広い横長の画面（iPad 横向き・PC） ----------
+   試合中：右の列はコートだけ（高さいっぱい＝いつも最大の大きさ）。左の列は 上＝スコア、真ん中＝動画、下＝ボタン */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
-  #app{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr) auto;
-    background:linear-gradient(90deg,var(--bg) calc(100% - 380px),var(--card) 0)}
-  #sb{grid-column:2;grid-row:1;border-bottom:4px solid var(--acc)}
-  main{grid-column:1;grid-row:1/span 3;border-right:1px solid var(--line)}
-  #bar{grid-column:2;grid-row:3;border-top:1px solid var(--line)}
+  #app{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) min(420px,36vw);grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg)}
+  #sb{grid-column:1;grid-row:1;border-bottom:4px solid var(--acc)}
+  #vid{grid-column:1;grid-row:2}
+  #bar{grid-column:1;grid-row:3;border-top:1px solid var(--line)}
+  main{grid-column:2;grid-row:1/span 3;border-left:1px solid var(--line);background:var(--card)}
   /* ホーム・統計・振り返りなど（スコアと下のボタンがない画面）は全幅を使い、中身は読みやすい幅で中央に */
-  body.home main{grid-column:1/-1;border-right:0}
-  body.home #app{background:var(--bg)}
+  body.home main{grid-column:1/-1;border-left:0;background:none}
   body.home #phase{max-width:720px}
-  /* コート以外の入力画面（サーブのボタン・C〜E）は中央に寄せる */
   #phase:not(.courtui){max-width:640px}
   #phase.rally.courtui{max-width:none}
   /* シートは中央に浮かべる */
   .sheet{align-items:center}
   .sheet>div{max-width:560px;border-radius:16px;max-height:90%}
-  /* 試合中：左の広いエリアに動画、右の列にスコア・記録用のコート・ボタン（スマホの入力画面と同じ形） */
-  body:not(.home) #vid{display:flex;min-height:0;flex-direction:column}
-  body.vidon:not(.home) main{grid-column:2;grid-row:2;border-right:0}
-  body.vidon:not(.home) #vid{grid-column:1;grid-row:1/span 3;border-right:1px solid var(--line);padding:16px 20px;background:var(--bg);overflow:hidden}
-  body.vidon:not(.home) #app{background:linear-gradient(90deg,var(--bg) calc(100% - 380px),var(--card) 0)}
+  /* 動画（左の列の真ん中） */
+  body.vidon #vid{display:flex;min-height:0;flex-direction:column;padding:14px 20px;overflow:hidden}
   body.vidon .vbox{flex:1;min-height:0}
   body.vidon #vEl{flex:1;min-height:0;max-height:none;height:100%;object-fit:contain}
   body.vidon .vbar,body.vidon .vctl,body.vidon .vrate,body.vidon .vfoot{width:100%;max-width:720px;margin:0 auto}
   body.vidon .vctl button{min-height:50px}
-  /* スコアの下のお知らせは右の列の中に */
-  .sbtoast{bottom:-42px}
+  /* スコアと下のボタンは左の列の幅いっぱいに（中身はスマホと同じ並び） */
+  body.vidon #sb .wrap,body.vidon #bar .wrap{max-width:720px}
 }
 /* 振り返り：ショットの種類を直す */
 .pedit summary{cursor:pointer;font-weight:700;padding:10px 0}
