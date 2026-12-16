@@ -408,3 +408,43 @@ body[data-skin=outdoor] #sb{border-bottom-color:var(--acc)}
 .prdone{max-width:460px;margin:40px auto 0;text-align:center}
 .prdone h2{font:700 20px/1.4 "M PLUS Rounded 1c",sans-serif;margin:0 0 12px}
 .prdone .note{text-align:left;line-height:1.7;margin:12px 0 18px}
+
+/* ---------- ホーム（2026-12-17）：上に試合のカード、真ん中に2×2のタイル、下に最近の試合。表示・保存・アカウントは設定へ ---------- */
+.hhead{display:flex;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 0 10px}
+.hbrand{display:flex;align-items:center;gap:8px}
+.hbrand img{width:32px;height:32px;border-radius:8px}
+.hbrand b{font:700 20px "M PLUS Rounded 1c",sans-serif;color:var(--pri)}
+.hbrand small{font-size:11px;color:var(--mute);margin-top:4px}
+.hgear{background:none;border:0;color:var(--mute);width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0}
+.hgear .ic{width:24px;height:24px}
+.hcard{background:var(--sb);color:var(--sbInk);border-radius:16px;padding:16px;margin-bottom:12px}
+.hcard p{margin:0}
+.hcard .hk{font-size:12px;opacity:.85}
+.hcard .hv{font-weight:700;font-size:17px;margin-top:2px}
+.hcard .hs{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.hcard .hs b{font:700 30px var(--num),sans-serif;font-variant-numeric:tabular-nums}
+.hcard .hs span{font-size:12px;opacity:.85;line-height:1.45}
+.hcard .hgo{width:100%;min-height:52px;margin-top:12px;background:var(--acc);color:var(--accInk);border:0;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.hcard .hgo .ic{width:22px;height:22px}
+.hcard .hlnk{display:block;width:100%;background:none;border:0;color:inherit;opacity:.85;text-decoration:underline;font-size:13px;min-height:40px;margin-top:4px}
+.hcard .warn{margin-top:10px;background:var(--card);color:var(--ink);border-radius:12px;padding:10px}
+.htiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.htile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:var(--bw) solid var(--line);border-radius:14px;padding:12px 14px;min-height:84px;color:var(--ink)}
+.htile .ic{width:22px;height:22px;color:var(--pri);margin-bottom:4px}
+.htile b{font-size:15px}
+.htile small{font-size:12px;color:var(--mute)}
+.hrec .lbl{margin-top:0}
+.hrec ul{list-style:none;margin:0;padding:0}
+.hrec li button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;text-align:left;color:var(--ink);font:inherit;font-size:14px}
+.hrec .res{margin:0}
+.hrec .ho{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrec .hd{font-size:12px;color:var(--mute)}
+.hsync{display:block;width:100%;margin-top:12px;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;color:var(--mute)}
+.hsync.warn2{color:var(--bad);border-color:var(--bad)}
+#prefSheet .skins{margin-bottom:8px}
+#prefSheet .acct{font-size:14px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  body.home #phase:has(.home2){max-width:980px}
+  .home2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .hrec{padding-top:4px}
+}
