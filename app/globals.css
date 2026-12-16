@@ -30,14 +30,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* 入力画面 */
 main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
 #phase.rally{flex:1;min-height:0;display:flex;flex-direction:column;padding-block:8px}
-#phase.rally .chips{flex-wrap:nowrap;overflow-x:auto;min-height:28px;margin-bottom:6px}
-#phase.rally .chip{flex:none}
 #phase.rally .row{margin-bottom:8px}
 #phase.rally .row .b{min-height:44px}
-#phase.rally .grid{flex:1;min-height:0;grid-template-rows:repeat(6,minmax(30px,1fr));margin-bottom:8px}
-#phase.rally .shot{min-height:0}
-#phase.rally .pt2 .b{min-height:52px}
-.hint{font-size:11.5px;line-height:1.35;color:var(--mute);margin:0 0 4px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
 #phase{padding-block:12px 16px}
 h2{font:700 20px/1.2 "M PLUS Rounded 1c",sans-serif;margin:4px 0 2px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
@@ -46,29 +40,11 @@ h2{font:700 20px/1.2 "M PLUS Rounded 1c",sans-serif;margin:4px 0 2px}
 .b{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:52px;padding:6px 4px;font-weight:500;font-size:15px;line-height:1.25}
 .b:active{transform:scale(.97)}
 .b:disabled{opacity:.35;cursor:not-allowed}
-.sv .b{min-height:72px;font-size:17px}
 .b.pri{background:var(--pri);color:#fff;border-color:transparent}
 .b.ok{background:var(--good);color:#fff;border-color:transparent}
 .b.ng{background:var(--bad);color:#fff;border-color:transparent}
 .b.sel{background:var(--sel);color:var(--selInk);border-color:var(--sel);font-weight:700}
 .lbl{font-size:13px;color:var(--mute);margin:8px 0 4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;margin-bottom:8px}
-.chip{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.chip b{font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-bottom:12px}
-.shot{position:relative;min-height:58px;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:700;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);font-size:15px}
-.shot[data-kind=lob]{background:var(--k1)}.shot[data-kind=stroke]{background:var(--k2)}.shot[data-kind=slice]{background:var(--k3)}.shot[data-kind=volley]{background:var(--k4)}.shot[data-kind=drop]{background:var(--k5)}.shot[data-kind=smash]{background:var(--k6)}
-.shot .t{display:grid;grid-template-columns:4em 5em;justify-content:center;text-align:left}
-.shot.full{grid-column:1/-1}
-.shot:disabled{opacity:.35;cursor:not-allowed}
-.shot .h{position:absolute;font-size:11px;font-weight:500;background:var(--card);color:var(--mute);border:1px solid var(--line);padding:1px 6px;border-radius:4px;opacity:0;pointer-events:none}
-.shot .h.u{top:-10px;left:50%;transform:translateX(-50%)}.shot .h.l{left:-4px;top:50%;transform:translateY(-50%)}.shot .h.r{right:-4px;top:50%;transform:translateY(-50%)}
-.shot .h.c{left:50%;top:50%;transform:translate(-50%,-50%)}
-.shot.hold .t,.shot.hold .t1{visibility:hidden}
-.shot.hold:not(.go-u):not(.go-s) .h.c{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
-.shot.hold{outline:3px solid var(--sel);z-index:2}
-.shot.hold .h{opacity:1}
-.shot.hold.go-u .h.u,.shot.hold.go-s .h.l,.shot.hold.go-s .h.r{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
 .ex{margin:12px 0 0;padding:0 2px;font-size:13px;line-height:1.5;color:var(--mute)}
 .ex p{margin:0}.ex p+p{margin-top:4px}.ex b{color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
@@ -212,60 +188,9 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
   body.home:not(.homev) main{padding-top:calc(env(safe-area-inset-top) + 26px)}
 }
 
-/* 入力UIの切り替え（試合情報の一番上） */
-.uisw{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.uisw .lbl{margin-top:0}
-.uisw .b{min-height:48px;font-size:15px}
-/* B：2タップ */
-.shot.tap{touch-action:manipulation}
-.shot.tap:active:not(:disabled){filter:brightness(.92)}
-.pendl{margin:14px 0 10px;font-size:16px}
-.crs{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
-#phase.rally.pend .crs{flex:1;min-height:0;grid-template-rows:repeat(3,1fr)}
-#phase.rally.pend .crs .b{min-height:0;font-size:20px}
-
-/* B：3カラム（左端にゾーン縦並び） */
-#phase.rally.colsui .cols3{flex:1;min-height:0;display:grid;grid-template-columns:78px 1fr;gap:10px;margin-bottom:8px}
-.zcol{display:grid;grid-template-rows:repeat(4,1fr);gap:8px}
-.zcol .zb{min-height:0;padding:4px;font-size:14px;line-height:1.3}
-#phase.rally.colsui .grid{margin:0;grid-template-rows:repeat(6,minmax(30px,1fr));gap:8px 10px}
-.shot .t2{display:flex;flex-direction:column;align-items:center;line-height:1.25}
-.shot .t2 small{font-size:11px;font-weight:500;color:var(--mute)}
-/* C：コート（背景は仮。上がネット、下が後方。サービスラインは2段目、ベースラインは3段目の真ん中） */
+/* コートの入れ物 */
 #phase.rally.courtui .court{flex:1;min-height:0;position:relative;display:grid;grid-template-rows:repeat(4,1fr);background:var(--court,#3f6f9e);border-radius:6px;margin:6px 0 8px;overflow:visible}
-.cbg{position:absolute;inset:0;pointer-events:none}
-.cbg i{position:absolute;background:rgba(255,255,255,.9)}
-.cbg .ds{top:0;height:62.5%;width:3px}.cbg .ds.l{left:6%}.cbg .ds.r{right:6%}
-.cbg .ss{top:0;height:62.5%;width:2px}.cbg .ss.l{left:17%}.cbg .ss.r{right:17%}
-.cbg .sl{top:37.5%;left:17%;right:17%;height:2px}
-.cbg .cl{top:0;height:37.5%;left:50%;width:2px;transform:translateX(-50%)}
-.cbg .bl{top:62.5%;left:6%;right:6%;height:3px}
-.cnet{position:absolute;top:0;left:0;right:0;height:2px;background:#fff;z-index:1}
-.cz{position:relative;display:flex;align-items:center;justify-content:center;border-top:3px dashed var(--acc);padding:4px}
-.cnet+.cz{border-top:0}
-.cnet+.cz .czl{top:14px}
-.cz.off{opacity:.45}
-.czl{position:absolute;left:6px;top:5px;font-size:11px;background:rgba(0,0,0,.75);padding:1px 6px;border-radius:4px;color:var(--acc);font-weight:700;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.clu{position:relative;z-index:1;width:min(170px,46%);height:min(100%,96px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
-.clu .cs{grid-column:1/-1;min-height:0;font-size:13px;background:var(--k6)}
-.cb{min-height:0;border-radius:var(--r);background:var(--card);font-weight:700;font-size:14px;border:var(--bw) solid var(--line)}
-.cb.bh{background:var(--bh)}
-.cb:disabled,.clu .cs:disabled{opacity:.5}
-/* 種類を選んでいる間：選んだゾーンを黄緑で囲んで明るく、ほかのゾーンは暗く */
-.court.picking .cz{background:rgba(0,0,0,.38)}
-.court.picking .cz.act{background:rgba(210,227,90,.28);box-shadow:inset 0 0 0 3px var(--acc)}
-.cpop{position:absolute;inset:0;background:transparent;display:flex;align-items:center;justify-content:center;z-index:2;padding:10px}
-.cpin{width:50%;min-width:170px;background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.cpt{margin:0;font-size:13px;color:var(--mute);text-align:center;line-height:1.4}
-.cpt b{display:block;color:var(--ink);font-size:14px}
-.cpt small{display:block;font-size:11px}
-#phase.rally .cpin .shot{min-height:58px;font-size:16px}
-
-/* C：ゾーンに指を置いてスワイプ */
-.czp{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-.czg{position:relative;z-index:1;display:flex;gap:14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.4);pointer-events:none}
-.cz.hold{background:rgba(255,255,255,.22)}
-.cz.hold .czg{visibility:hidden}
+/* 打点のリング（上＝スマッシュ、左右＝バック/フォア、アウトゾーンでは下＝アウト） */
 .cgd{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
 .cgd svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
 .cgd .sg{stroke:rgba(0,0,0,.25);stroke-width:1.5;fill:var(--card)}
@@ -278,43 +203,24 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.nosm .sg.u{fill:#999;opacity:.35}
 .cgd.nosm .lb text:nth-child(1){opacity:.35}
 
-/* C：コースのリング（上＝ストレート、左右＝クロス、中心＝センター） */
-.cgd.crs2{z-index:4}
-.cgd.crs2 .sg{fill:var(--card)}
-.cgd.crs2 .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
 .cgd .lb .ct{font-size:11px}
-.cgd.go-c .ctr{fill:var(--sel)}
-.cgd.go-c .lb .ct{fill:var(--selInk)}
 .cgd .sg.d{fill:#e9dcd6}
 .cgd.go-d .sg.d{fill:var(--bad)}
 .cgd.go-d .lb .dt{fill:#fff}
 .cgd .sg.d.ot{fill:#d9e8dc}
 .cgd.go-d .sg.d.ot{fill:var(--good)}
-/* ゾーンの略字（A・B のゾーンボタンの右上） */
-[data-act=zone]{position:relative}
-.zab{position:absolute;top:3px;right:6px;font-style:normal;font-size:10px;font-weight:700;opacity:.6}
 
-/* D：座標（実寸のコート） */
+/* コート（実寸の比率、単位 m） */
 #phase.rally.courtui .court.coord{display:block;border-radius:6px}
 .court.coord #cfield{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .court.coord .cin{fill:transparent}
 .court.coord .noz{fill:rgba(0,0,0,.35)}
 .court.coord .ln line{stroke:#fff}
-.court.coord .zbd{stroke:var(--acc);stroke-width:.07;stroke-dasharray:.3 .25;opacity:.7}
-.court.coord .zt{fill:var(--acc);font-size:.6px;font-weight:700;paint-order:stroke;stroke:var(--court,#3f6f9e);stroke-width:.32px;stroke-linejoin:round} /* 縁取りでコートの線を隠して読みやすく */
 .court.coord .hd circle{fill:rgba(255,255,255,.85);stroke:var(--ink);stroke-width:.06}
 .court.coord .hd text{font-size:5px;font-weight:700;fill:var(--ink);text-anchor:middle}
 .court.coord .cur,.court.coord .tmp{fill:var(--acc);stroke:#000;stroke-width:.08}
-.court.coord.picking #cfield{opacity:.75}
-/* D：方向の矢印 */
-.court.coord .aim line{stroke:var(--acc);stroke-width:.22;stroke-linecap:round}
-.court.coord .aim text{fill:#fff;font-size:.7px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.12}
-.court.coord .aim.cx text{fill:#ffb4a0}
+/* 打点から着弾点への線 */
 .court.coord .trail{stroke:rgba(255,255,255,.55);stroke-width:.08;stroke-dasharray:.25 .2}
-/* 方向を決めている間はパネルを薄くして、コートと矢印を見せる */
-.court.coord.aiming .cpin{opacity:.12}
-.court.coord.aiming #cfield{opacity:1}
-/* D・E：着弾 */
 .lmsg{margin:4px 0 0;font-size:13px;color:var(--mute);min-height:1.4em}
 .lmsg b{color:var(--ink)}
 .court.coord .netl{stroke:#fff;stroke-width:.18}
@@ -324,15 +230,6 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .lline{stroke:var(--acc);stroke-width:.14;stroke-dasharray:.4 .25}
 .court.coord .pulse{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{r:.85}}
-.cgd.k5 .sg{fill:var(--card)}
-.cgd.k5 .sg.on{fill:var(--sel)}
-.cgd.k5 .sg.off{fill:#999;opacity:.35}
-.cgd.k5 .lb text{font-size:13px}
-.cgd.k5 .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
-.cgd.k5.go-c .ctr{fill:var(--sel)}
-.cgd.k5 .lb text.on{fill:var(--selInk)}
-.cgd.k5 .lb text.off{opacity:.35}
-.cgd.k5.go-c .lb .ct{fill:var(--selInk)}
 /* ポイントが入ったときのスコアの強調とお知らせ */
 #sb{position:relative}
 #sbBody tr.bump td.pt{animation:ptBump 1.6s ease-out;position:relative;z-index:1}
@@ -345,21 +242,13 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .sbtoast.ok{border:3px solid var(--good)}.sbtoast.ng{border:3px solid var(--bad)}
 .sbtoast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 @media (prefers-reduced-motion:reduce){#sbBody tr.bump td{animation:none}}
-/* D・E：ネットの真横の丸ボタン */
+/* ネットの真横の丸ボタン（ウィナー・エース） */
 .pbtn{position:absolute;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;line-height:1;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
 .pbtn.ok{left:6px;background:var(--good)}
 .pbtn.ng{right:6px;background:var(--bad)}
 .pbtn:disabled{opacity:.35}
 .pbtn.hold{transform:scale(.92)}
-.cgd.ke{z-index:5}
-.cgd.ke .sg{fill:var(--card)}
-.cgd.ke .ok .sg.on{fill:var(--good)}
-.cgd.ke .ng .sg.on{fill:var(--bad)}
-.cgd.ke .lb text{font-size:11px;font-weight:700}
-.cgd.ke .lb text.on{fill:#fff}
-.cgd.ke .ctr{fill:var(--card);stroke:rgba(0,0,0,.25);stroke-width:1.5}
-.cgd.ke.go-c .ctr{fill:var(--sel)}.cgd.ke.go-c .lb .ct{fill:var(--selInk)}
-/* D・E：アウトで失点したときの小さなパネル */
+/* ミスのときの小さなパネル（フォースト／アンフォースト） */
 .epop{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(320px,92%);background:var(--bg);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3}
 .epop p{margin:0 0 8px;font-size:13px;text-align:center}
 .epop .note{margin:6px 0 0;font-size:11px;color:var(--mute)}
@@ -368,15 +257,9 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .pbtn small{font-size:11px}
 .pbtn small{white-space:nowrap}
 .pbtn small.l2{font-size:10px;line-height:1.05}
-.cgd.ke svg{filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
-.cgd.ke .ctr{fill:transparent;stroke:none}
 /* ヘッダー左：試合形式・今の状況（2行） */
 #sb td.m{text-align:left;font-family:"M PLUS Rounded 1c",sans-serif;font-size:11px;font-weight:500;opacity:.8;white-space:nowrap;padding-right:8px;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
-/* D：コートの下の帯 */
-.court.coord .strip{fill:var(--bg)}
-.court.coord .stripl{stroke:rgba(255,255,255,.25);stroke-width:.05}
-/* D：青い背景を画面の左右いっぱいに（下の帯も青） */
-/* D・E：コートを最大に（余白を詰め、案内文はコートの上に重ねる） */
+/* コートを最大に（余白を詰め、案内文はコートの上に重ねる） */
 #phase.rally.landui{padding-block:4px 0}
 #phase.rally.courtui .court.land{margin:8px 0 10px}
 .court.land .lmsg{position:absolute;top:6px;left:8px;right:8px;margin:0;min-height:0;z-index:4;pointer-events:none;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -390,10 +273,7 @@ main:has(#phase.courtui){overflow:hidden}
 .pbtn small.l2{font-size:9px;line-height:1.05}
 .pbtn.tx small{font-size:11px;line-height:1.2}
 .pbtn.tx small.l3{font-size:10px;line-height:1.1}
-.cgd.ke svg{transform:none}
-#phase.rally.courtui .court.land.dbleed{margin-left:calc(-1*max(16px,env(safe-area-inset-left)));margin-right:calc(-1*max(16px,env(safe-area-inset-right)));border-radius:0}
-/* 案内文はいつもコートの上側に固定（B も同じ） */
-/* E：サーブの着弾点 */
+/* サーブの着弾点 */
 .court.coord .sdim{fill:rgba(0,0,0,.28)}
 .court.coord .sbox{fill:rgba(210,227,90,.28);stroke:var(--acc);stroke-width:.12;animation:sbox 1.2s ease-in-out infinite}
 @keyframes sbox{50%{fill:rgba(210,227,90,.12)}}
@@ -406,8 +286,6 @@ main:has(#phase.courtui){overflow:hidden}
 #bar.flipon .wrap{grid-template-columns:calc((100% - 16px) / 3) minmax(0,1fr) 46px minmax(0,1fr)}
 #bar #flipView{padding:0}
 #bar #flipView .ic{width:22px;height:22px}
-/* B の反転中は上に帯とボタンが来るので、ボタンの間に */
-.court.land.dbleed.flip:not(.landing) .lmsg{top:22px;left:72px;right:72px}
 #bar.flipon button{font-size:14px;gap:4px;white-space:nowrap}
 #bar.flipon button .ic{width:18px;height:18px}
 #bar.flipon #flipView .ic{width:22px;height:22px}
