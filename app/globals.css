@@ -317,3 +317,44 @@ main:has(#phase.courtui){overflow:hidden}
 .pes{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0 3px 12px;font-size:14px}
 .pes select{font:inherit;font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pek{font-size:14px;color:var(--mute);padding-right:8px}
+/* ---------- 振り返り：タブ・マップ・ポイントの再生 ---------- */
+.rvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:4px 0 12px;position:sticky;top:0;z-index:5}
+.rvtabs button{font:700 15px "M PLUS Rounded 1c",sans-serif;padding:9px 0;border:0;border-radius:9px;background:transparent;color:var(--mute)}
+.rvtabs button.on{background:var(--pri);color:#fff}
+.court.coord.rvc{position:relative;width:100%;max-width:420px;margin:8px auto 6px;aspect-ratio:12.6/29.6;max-height:70vh;background:var(--court,#3f6f9e);border-radius:8px;overflow:hidden}
+.court.coord.rvc svg{display:block;width:100%;height:100%}
+.court.coord .rvbg{fill:var(--court,#3f6f9e)}
+.md{stroke:rgba(0,0,0,.45);stroke-width:.05}
+.md.in{fill:var(--acc)}
+.md.win{fill:#4cd07d}
+.md.err{fill:#ff6b5a}
+.md.s1{fill:#fff}
+.md.s2{fill:#9fd0ff}
+.md.flt{fill:none;stroke:#ff6b5a;stroke-width:.08}
+.ml{stroke-width:.06;opacity:.75}
+.ml.in{stroke:var(--acc)}.ml.win{stroke:#4cd07d}.ml.err{stroke:#ff6b5a}
+.mlg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12px;color:var(--mute);margin:2px 0 6px}
+.mlg span{display:inline-flex;align-items:center;gap:5px}
+.mlg i.md{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.mlg i.md.in{background:var(--acc)}.mlg i.md.win{background:#4cd07d}.mlg i.md.err{background:#ff6b5a}.mlg i.md.s1{background:#fff}.mlg i.md.s2{background:#9fd0ff}.mlg i.md.flt{background:transparent;border:2px solid #ff6b5a}
+.chipsel+.chipsel{margin-top:2px}
+table.cmp.sc3 td{width:4.4em}
+table.cmp.sc3 thead th{text-align:right}
+table.cmp.sc3 thead th:first-child{text-align:left}
+.rpp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;margin-bottom:10px}
+.rph{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.rph b{color:var(--ink);font-size:15px;margin-right:2px}
+.rpe{margin:4px 0 10px;font-weight:700;font-size:14px}
+.rpe.w{color:var(--good)}.rpe.l{color:var(--bad)}
+.rpp .court.coord.rvc{max-height:58vh}
+.rp{opacity:0;animation:rpin .3s ease-out forwards}
+@keyframes rpin{from{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4)}to{opacity:1;transform-box:fill-box;transform-origin:center;transform:scale(1)}}
+.rpl{stroke:#fff;stroke-width:.09;stroke-dasharray:1;stroke-dashoffset:1;animation:rpdraw .35s linear forwards}
+@keyframes rpdraw{to{stroke-dashoffset:0}}
+ul.rpl2{list-style:none;margin:0;padding:0}
+.rgh{font-size:12px;color:var(--mute);font-weight:700;padding:12px 2px 4px;border-bottom:1px solid var(--line)}
+.rpi{display:grid;grid-template-columns:28px 8.5em 1fr;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;font:inherit;font-size:14px;color:var(--ink)}
+.rpi.on{background:var(--sel);color:var(--selInk);border-radius:8px}
+.rpi .res{margin:0;min-width:0;padding:2px 0}
+.rps{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpi.on .rps{color:inherit}
