@@ -290,7 +290,7 @@ main:has(#phase.courtui){overflow:hidden}
 #bar.flipon button .ic{width:18px;height:18px}
 #bar.flipon #flipView .ic{width:22px;height:22px}
 
-/* ---------- 広い横長の画面（iPad 横向き・PC）：左にコート、右にスコアとボタン ---------- */
+/* ---------- 広い横長の画面（iPad 横向き・PC）：試合中は左に動画、右の列にスコア・コート・ボタン ---------- */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   #app{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr) auto;
     background:linear-gradient(90deg,var(--bg) calc(100% - 380px),var(--card) 0)}
@@ -307,9 +307,8 @@ main:has(#phase.courtui){overflow:hidden}
   /* シートは中央に浮かべる */
   .sheet{align-items:center}
   .sheet>div{max-width:560px;border-radius:16px;max-height:90%}
-  /* 動画を見ながら入力：右の列の真ん中（試合の入力中だけ） */
-  body:not(.home) #vid{display:flex;grid-column:2;grid-row:2;min-height:0;overflow-y:auto;flex-direction:column;padding:14px 14px 10px}
-  /* 動画があるときは入れ替え：動画を左の広いエリア、記録用のコートを右の列の真ん中に */
+  /* 試合中：左の広いエリアに動画、右の列にスコア・記録用のコート・ボタン（スマホの入力画面と同じ形） */
+  body:not(.home) #vid{display:flex;min-height:0;flex-direction:column}
   body.vidon:not(.home) main{grid-column:2;grid-row:2;border-right:0}
   body.vidon:not(.home) #vid{grid-column:1;grid-row:1/span 3;border-right:1px solid var(--line);padding:16px 20px;background:var(--bg);overflow:hidden}
   body.vidon:not(.home) #app{background:linear-gradient(90deg,var(--bg) calc(100% - 380px),var(--card) 0)}
@@ -371,7 +370,7 @@ ul.rpl2{list-style:none;margin:0;padding:0}
 
 /* ---------- 動画を見ながら入力（広い画面だけ） ---------- */
 #vid{display:none}
-.vempty{margin:auto 0;text-align:center;padding:10px 6px}
+.vempty{margin:auto;text-align:center;padding:10px 6px;max-width:420px}
 .vempty .vt{font:700 16px "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}
 .vempty .note{margin:0 0 14px;line-height:1.6}
 .vpick{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;cursor:pointer}
