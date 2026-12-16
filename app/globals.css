@@ -1,6 +1,8 @@
 :root{color-scheme:light dark}
 body,body[data-skin=light]{color-scheme:light;--bg:#eef1f0;--ink:#1c2a3a;--card:#fbfcfa;--line:#d3d9dc;--mute:#5e6b77;--sb:#2c5a8c;--sbInk:#fff;--acc:#d2e35a;--accInk:#1c2a3a;--pri:#2c5a8c;--good:#3d7a68;--bad:#b4583e;--bh:#e3e9ee;--outer:#c6ced3;--sel:#1c2a3a;--selInk:#fff;--k1:#e6edf1;--k2:#f3ebdc;--k3:#e6eee2;--k4:#f3e6e0;--k5:#ebe8f1;--k6:#f3eed6;--num:"Inter";--bw:1px;--r:10px}
 body[data-skin=dark]{color-scheme:dark;--bg:#0e1218;--ink:#eaeef3;--card:#19202a;--line:#2a3440;--mute:#8b97a5;--sb:#151c26;--sbInk:#fff;--acc:#4cc3ff;--accInk:#05121c;--pri:#2b3d52;--good:#22a46c;--bad:#e5534b;--bh:#122a3d;--outer:#05070a;--sel:#e8edf2;--selInk:#0e1218;--k1:#172533;--k2:#252016;--k3:#17251c;--k4:#2a1c1a;--k5:#211f2e;--k6:#28260f;--num:"Inter";--bw:1px;--r:12px}
+/* 屋外：日差しの下で見やすいように、白黒と黄色の強いコントラスト・太い線・大きい文字 */
+body[data-skin=outdoor]{color-scheme:light;--bg:#ffffff;--ink:#000000;--card:#ffffff;--line:#000000;--mute:#222222;--sb:#000000;--sbInk:#ffffff;--acc:#ffe600;--accInk:#000000;--pri:#000000;--good:#00703c;--bad:#c40000;--bh:#e6e6e6;--outer:#000000;--sel:#000000;--selInk:#ffe600;--k1:#f2f2f2;--k2:#f2f2f2;--k3:#f2f2f2;--k4:#f2f2f2;--k5:#f2f2f2;--k6:#fff6a8;--num:"Inter";--bw:2px;--r:10px;--court:#0b3566}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;overflow:hidden}
 body{position:fixed;inset:0;height:auto;margin:0;overscroll-behavior:none;background:var(--outer);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
@@ -83,7 +85,8 @@ pre{background:var(--card);border-radius:8px;padding:10px;font-size:11px;overflo
 .f{display:grid;gap:4px;margin-bottom:12px}
 .f input,.f select{font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .f input:disabled,.f select:disabled{opacity:.5}
-.skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.skins .skin{grid-template-columns:1fr;justify-items:start}
 .skin{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;text-align:left;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:8px;min-height:56px}
 .skin[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:1px}
 .skin i{display:flex;width:44px;height:36px;border-radius:6px;overflow:hidden}
@@ -378,3 +381,30 @@ ul.rpl2{list-style:none;margin:0;padding:0}
 .cgd.two .sg{fill:#e3eee8}
 .cgd.two.go-u .sg.u,.cgd.two.go-d .sg.d{fill:var(--good)}
 .cgd.two.go-u .lb .ut,.cgd.two.go-d .lb .dt{fill:#fff}
+
+/* 屋外モード：コートの線を太く、案内文を大きく黒地に */
+body[data-skin=outdoor] .court.coord .ln line{stroke-width:.14}
+body[data-skin=outdoor] .court.coord .netl{stroke-width:.26}
+body[data-skin=outdoor] .court.coord .opp{fill:#fff;font-weight:700}
+body[data-skin=outdoor] .court.land .lmsg{font-size:14px;font-weight:700;background:rgba(0,0,0,.72);border-radius:8px;padding:4px 8px;text-shadow:none}
+body[data-skin=outdoor] .court.land .lmsg b{color:var(--acc)}
+body[data-skin=outdoor] .court.coord .hd circle,body[data-skin=outdoor] .court.coord .lx circle{stroke-width:.1}
+body[data-skin=outdoor] .cgd .sg{stroke:#000;stroke-width:2.5}
+body[data-skin=outdoor] .cgd .lb text{font-size:15px}
+body[data-skin=outdoor] #sb{border-bottom-color:var(--acc)}
+
+/* ルーペ（指の上の拡大表示） */
+#loupe{position:fixed;width:124px;height:124px;border-radius:50%;overflow:hidden;z-index:50;pointer-events:none;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.45);background:var(--court,#3f6f9e)}
+#loupe[hidden]{display:none}
+#loupe svg{display:block;width:100%;height:100%}
+#loupe .lbg{fill:var(--court,#3f6f9e)}
+#loupe .lcross line{stroke:#ff3b30;stroke-width:.035}
+#loupe .tmp,#loupe .cur{fill:none;stroke:var(--acc);stroke-width:.05}
+/* 操作の練習 */
+.court.land .lmsg.prmsg{background:rgba(0,0,0,.8);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.5;text-align:left;text-shadow:none;top:8px}
+.court.land .lmsg.prmsg b{color:var(--acc)}
+.prtag{display:inline-block;background:var(--acc);color:var(--accInk);font-weight:700;font-size:11px;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.prtag.prtl{font-size:13px;padding:2px 10px;margin:0 0 8px}
+.prdone{max-width:460px;margin:40px auto 0;text-align:center}
+.prdone h2{font:700 20px/1.4 "M PLUS Rounded 1c",sans-serif;margin:0 0 12px}
+.prdone .note{text-align:left;line-height:1.7;margin:12px 0 18px}
