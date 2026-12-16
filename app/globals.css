@@ -303,7 +303,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .zbd{stroke:var(--acc);stroke-width:.07;stroke-dasharray:.3 .25;opacity:.7}
 .court.coord .zt{fill:var(--acc);font-size:.6px;font-weight:700;paint-order:stroke;stroke:var(--court,#3f6f9e);stroke-width:.32px;stroke-linejoin:round} /* 縁取りでコートの線を隠して読みやすく */
 .court.coord .hd circle{fill:rgba(255,255,255,.85);stroke:var(--ink);stroke-width:.06}
-.court.coord .hd text{font-size:.5px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.court.coord .hd text{font-size:5px;font-weight:700;fill:var(--ink);text-anchor:middle}
 .court.coord .cur,.court.coord .tmp{fill:var(--acc);stroke:#000;stroke-width:.08}
 .court.coord.picking #cfield{opacity:.75}
 /* D：方向の矢印 */
@@ -320,7 +320,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .court.coord .netl{stroke:#fff;stroke-width:.18}
 .court.coord .opp{fill:rgba(255,255,255,.6);font-size:.8px;text-anchor:middle}
 .court.coord .lx circle{fill:var(--acc);stroke:#000;stroke-width:.06}
-.court.coord .lx text{font-size:.45px;font-weight:700;fill:#000;text-anchor:middle;dominant-baseline:central}
+.court.coord .lx text{font-size:4.5px;font-weight:700;fill:#000;text-anchor:middle}
 .court.coord .lline{stroke:var(--acc);stroke-width:.14;stroke-dasharray:.4 .25}
 .court.coord .pulse{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{r:.85}}
@@ -398,7 +398,7 @@ main:has(#phase.courtui){overflow:hidden}
 .court.coord .sbox{fill:rgba(210,227,90,.28);stroke:var(--acc);stroke-width:.12;animation:sbox 1.2s ease-in-out infinite}
 @keyframes sbox{50%{fill:rgba(210,227,90,.12)}}
 .court.coord .svm circle{fill:#fff;stroke:var(--bad);stroke-width:.1}
-.court.coord .svm text{font-size:.45px;font-weight:700;fill:var(--bad);text-anchor:middle;dominant-baseline:central}
+.court.coord .svm text{font-size:4.5px;font-weight:700;fill:var(--bad);text-anchor:middle}
 .hint2{display:block;font-size:11px;color:var(--mute);margin-top:4px}
 .court.coord .svm.flt{opacity:.55}
 .court.coord .svm.flt circle{stroke-dasharray:.15 .1}
