@@ -392,15 +392,13 @@ main:has(#phase.courtui){overflow:hidden}
 .pbtn.tx small.l3{font-size:10px;line-height:1.1}
 .cgd.ke svg{transform:none}
 #phase.rally.courtui .court.land.dbleed{margin-left:calc(-1*max(16px,env(safe-area-inset-left)));margin-right:calc(-1*max(16px,env(safe-area-inset-right)));border-radius:0}
-/* D：案内文は上（ネット付近）ではなく、下の帯のボタンの間に */
-.court.land.dbleed .lmsg{top:auto;bottom:22px;left:72px;right:72px}
+/* 案内文はいつもコートの上側に固定（B も同じ） */
 /* E：サーブの着弾点 */
 .court.coord .sdim{fill:rgba(0,0,0,.28)}
 .court.coord .sbox{fill:rgba(210,227,90,.28);stroke:var(--acc);stroke-width:.12;animation:sbox 1.2s ease-in-out infinite}
 @keyframes sbox{50%{fill:rgba(210,227,90,.12)}}
 .court.coord .svm circle{fill:#fff;stroke:var(--bad);stroke-width:.1}
 .court.coord .svm text{font-size:.45px;font-weight:700;fill:var(--bad);text-anchor:middle;dominant-baseline:central}
-.court.serving .lmsg{top:auto;bottom:8px}
 .hint2{display:block;font-size:11px;color:var(--mute);margin-top:4px}
 .court.coord .svm.flt{opacity:.55}
 .court.coord .svm.flt circle{stroke-dasharray:.15 .1}
@@ -408,8 +406,8 @@ main:has(#phase.courtui){overflow:hidden}
 #bar.flipon .wrap{grid-template-columns:calc((100% - 16px) / 3) minmax(0,1fr) 46px minmax(0,1fr)}
 #bar #flipView{padding:0}
 #bar #flipView .ic{width:22px;height:22px}
-/* B の反転中は、案内文を上の帯に */
-.court.land.dbleed.flip .lmsg{bottom:auto;top:22px}
+/* B の反転中は上に帯とボタンが来るので、ボタンの間に */
+.court.land.dbleed.flip:not(.landing) .lmsg{top:22px;left:72px;right:72px}
 #bar.flipon button{font-size:14px;gap:4px;white-space:nowrap}
 #bar.flipon button .ic{width:18px;height:18px}
 #bar.flipon #flipView .ic{width:22px;height:22px}
