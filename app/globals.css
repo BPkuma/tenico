@@ -455,3 +455,15 @@ body[data-skin=outdoor] #sb{border-bottom-color:var(--acc)}
 .ttl.hlogo .hgear{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));color:#5e6b77}
 @media (max-height:740px){.ttl.hlogo img{height:140px}}
 @media (min-width:900px) and (min-aspect-ratio:1/1){.ttl.hlogo img{height:200px}.ttl.hlogo{box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}.ttl.hlogo .hgear{right:-40px}}
+
+/* スコアの修正 */
+body:not(.home) #sb{cursor:pointer}
+.fxl{list-style:none;margin:0;padding:0}
+.fxl li{border-top:1px solid var(--line);padding:10px 0}
+.fxi{display:flex;gap:8px;align-items:flex-start}
+.fxi .res{margin:2px 0 0}
+.fxt{font-size:14px;line-height:1.45}
+.fxt small{color:var(--mute);font-size:12px}
+.fxb{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.fxb .b{min-height:36px;font-size:13px;padding:0 12px}
+.fxw{font-size:13px;color:var(--bad);margin:0 0 8px}

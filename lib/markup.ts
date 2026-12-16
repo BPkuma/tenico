@@ -142,6 +142,14 @@ export const SHEETS_MARKUP = `
   <h3>間違えたとき</h3>
   <p><span class="k">1つ戻る</span>で1操作ずつ取り消せます。スコアの下に出たお知らせで記録内容が違っていたら、すぐ戻して入力し直してください。回数の上限はなく、試合の最初まで戻れます。アプリを開き直したあとでも戻れます。</p>
 
+  <h3>スコアがずれたとき</h3>
+  <p>試合中にスコアの部分を押すか、<span class="k">試合情報</span>の<span class="k">スコアを修正する</span>で開きます。</p>
+  <ul>
+    <li><b>記録し忘れたポイントを足す</b>：<span class="k">自分に1ポイント</span>／<span class="k">相手に1ポイント</span>で、スコアだけを進めます。</li>
+    <li><b>前のポイントを直す</b>：記録したポイントの一覧から、<span class="k">消す</span>か<span class="k">得点と失点を入れ替え</span>を選びます。それより後のスコアとサーブの順番は自動で計算し直します。</li>
+    <li>足したポイントと入れ替えたポイントは「スコアの修正」として扱い、統計やマップには数えません。直前の入力の間違いなら、<span class="k">1つ戻る</span>のほうが手軽です。</li>
+  </ul>
+
   <h3>保存について</h3>
   <p>記録はログインしているアカウントに保存され、ほかの端末からも見られます。電波が弱い場所でも入力を続けられ、電波が戻ると自動で送信されます。未送信のデータがあるときは、ホーム右上の設定に表示されます。</p>
 
@@ -185,6 +193,11 @@ export const SHEETS_MARKUP = `
   <button class="b pri" type="button" id="saveSet" style="width:100%">この設定で新しい試合を始める</button>
 </div></div>
 
+<div class="sheet" id="fixSheet"><div>
+  <header><h2>スコアの修正</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <div id="fixBody"></div>
+</div></div>
+
 <div class="sheet" id="prefSheet"><div>
   <header><h2>設定</h2><button class="x" type="button" data-close>閉じる</button></header>
   <div class="lbl">表示</div>
@@ -197,6 +210,7 @@ export const SHEETS_MARKUP = `
 
 <div class="sheet" id="infoSheet"><div>
   <header><h2>試合情報</h2><button class="x" type="button" data-close>閉じる</button></header>
+  <button class="b" type="button" id="openFix" style="width:100%;margin-bottom:12px">スコアを修正する（記録し忘れ・入力の間違い）</button>
   <p class="sub">試合の設定は、試合を始めたあとは変更できません。</p>
   <dl class="info" id="info"></dl>
 </div></div>
