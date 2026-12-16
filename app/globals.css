@@ -204,6 +204,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.nosm .lb text:nth-child(1){opacity:.35}
 
 .cgd .lb .ct{font-size:11px}
+/* 自分のコートのリングの下：ウィナー・エース（相手の得点）は赤、アウト（自分の得点）は緑 */
 .cgd .sg.d{fill:#e9dcd6}
 .cgd.go-d .sg.d{fill:var(--bad)}
 .cgd.go-d .lb .dt{fill:#fff}
@@ -242,21 +243,11 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .sbtoast.ok{border:3px solid var(--good)}.sbtoast.ng{border:3px solid var(--bad)}
 .sbtoast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 @media (prefers-reduced-motion:reduce){#sbBody tr.bump td{animation:none}}
-/* ネットの真横の丸ボタン（ウィナー・エース） */
-.pbtn{position:absolute;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;line-height:1;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
-.pbtn.ok{left:6px;background:var(--good)}
-.pbtn.ng{right:6px;background:var(--bad)}
-.pbtn:disabled{opacity:.35}
-.pbtn.hold{transform:scale(.92)}
 /* ミスのときの小さなパネル（フォースト／アンフォースト） */
 .epop{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(320px,92%);background:var(--bg);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3}
 .epop p{margin:0 0 8px;font-size:13px;text-align:center}
 .epop .note{margin:6px 0 0;font-size:11px;color:var(--mute)}
 .epop .b{min-height:52px}
-.pbtn b{font-size:28px;line-height:1;font-family:var(--num),sans-serif}
-.pbtn small{font-size:11px}
-.pbtn small{white-space:nowrap}
-.pbtn small.l2{font-size:10px;line-height:1.05}
 /* ヘッダー左：試合形式・今の状況（2行） */
 #sb td.m{text-align:left;font-family:"M PLUS Rounded 1c",sans-serif;font-size:11px;font-weight:500;opacity:.8;white-space:nowrap;padding-right:8px;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
 /* コートを最大に（余白を詰め、案内文はコートの上に重ねる） */
@@ -267,12 +258,6 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 /* 入力中は、リングや扇がはみ出しても画面がスクロール・拡大縮小しないように */
 main{overflow-x:hidden}
 main:has(#phase.courtui){overflow:hidden}
-.pbtn{width:52px;height:52px;margin-top:-26px;border-width:2px}
-.pbtn b{font-size:22px}
-.pbtn small{font-size:10px}
-.pbtn small.l2{font-size:9px;line-height:1.05}
-.pbtn.tx small{font-size:11px;line-height:1.2}
-.pbtn.tx small.l3{font-size:10px;line-height:1.1}
 /* サーブの着弾点 */
 .court.coord .sdim{fill:rgba(0,0,0,.28)}
 .court.coord .sbox{fill:rgba(210,227,90,.28);stroke:var(--acc);stroke-width:.12;animation:sbox 1.2s ease-in-out infinite}
@@ -388,3 +373,8 @@ ul.rpl2{list-style:none;margin:0;padding:0}
 .vfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vfoot .note{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .vfoot .lnk2{flex:none}
+
+/* 相手のコートのリング（ネットから遠ざかる＝自分のウィナー、ネットへ向かう＝相手のネット。どちらも得点なので緑） */
+.cgd.two .sg{fill:#e3eee8}
+.cgd.two.go-u .sg.u,.cgd.two.go-d .sg.d{fill:var(--good)}
+.cgd.two.go-u .lb .ut,.cgd.two.go-d .lb .dt{fill:#fff}
