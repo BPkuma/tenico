@@ -213,6 +213,7 @@ table.cmp td small{display:block;font-size:12px;font-weight:500;color:var(--mute
 .cgd.nosm .lb text:nth-child(1){opacity:.35}
 
 .cgd .lb .ct{font-size:11px}
+.cgd .lb .who{font-size:10px;font-weight:600}
 /* 自分のコートのリングの下：ウィナー・エース（相手の得点）は赤、アウト（自分の得点）は緑 */
 .cgd .sg.d{fill:#e9dcd6}
 .cgd.go-d .sg.d{fill:var(--bad)}
