@@ -204,6 +204,7 @@ export const SHEETS_MARKUP = `
   <div class="skins" id="skinsPref"></div>
   <div class="lbl">保存の状態</div>
   <p class="sync" id="sync"></p>
+  <div class="syncfail" id="syncFail"></div>
   <div class="lbl">アカウント</div>
   <div class="acct" id="acctPref"></div>
 </div></div>
