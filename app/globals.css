@@ -410,6 +410,7 @@ body[data-skin=outdoor] #sb{border-bottom-color:var(--acc)}
 /* 操作の練習 */
 .court.land .lmsg.prmsg{background:rgba(0,0,0,.8);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.5;text-align:left;text-shadow:none;top:8px}
 .court.land .lmsg.prmsg b{color:var(--acc)}
+.court.land .lmsg.prmsg.bot{top:auto;bottom:8px}
 .prtag{display:inline-block;background:var(--acc);color:var(--accInk);font-weight:700;font-size:11px;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
 .prtag.prtl{font-size:13px;padding:2px 10px;margin:0 0 8px}
 .prdone{max-width:460px;margin:40px auto 0;text-align:center}
