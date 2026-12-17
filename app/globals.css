@@ -482,3 +482,11 @@ body:not(.home) #sb{cursor:pointer}
 .loupej[hidden]{display:none}
 .loupej.lin{background:#16a34a}
 .loupej.lout{background:#e02d22}
+
+/* 操作の練習：終わり方の進み具合 */
+.prk{display:block;font-size:11px;font-weight:700;opacity:.8;margin-bottom:2px}
+.prsteps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0;counter-reset:pr}
+.prsteps li{counter-increment:pr;font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.35));color:var(--mute)}
+.prsteps li::before{content:counter(pr) '. '}
+.prsteps li.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.prsteps li.cur{font-weight:700}
